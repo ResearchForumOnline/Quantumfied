@@ -12,9 +12,9 @@ An offline quantum simulation lab by Shafaet Brady Hussain, built with [ZMath Co
 
 ## Build from source
 
-Run \`python ui/build.py\` from this directory. The standard library assembles the browser UI, ZMath source and bytecode, bundled WebAssembly runtime, hardware summaries and local guide. Runtime notices are in [runtime](runtime/). The offline build uses an existing ZMath Code 0.1.9 preview runtime. Rebuilding the page does not compile the language or retrain the guide.
+Run `python ui/build.py` from this directory. The standard library assembles the browser UI, ZMath source and bytecode, bundled WebAssembly runtime, hardware summaries and local guide. Runtime notices are in [runtime](runtime/). The offline build uses an existing ZMath Code 0.1.9 preview runtime. Rebuilding the page does not compile the language or retrain the guide.
 
-For the optional Go desktop helper, copy Quantumfied.html to assistant/app.html after building. In assistant run \`go test ./...\` and \`go build -o quantumfied .\`. The standalone HTML needs neither Go nor OpenAI. The optional helper can send prompts to OpenAI when configured. Keep API keys outside the repository.
+For the optional Go desktop helper, copy Quantumfied.html to assistant/app.html after building. In assistant run `go test ./...` and `go build -o quantumfied .`. The standalone HTML needs neither Go nor OpenAI. The optional helper can send prompts to OpenAI when configured. Keep API keys outside the repository.
 
 Explore [the cache](engine/cache.zm), [the pulse simulation](engine/transmon.zm), [controller logic](hardware/), [V14 vocabulary](engine/vocabulary.zm) and [the local model](guide/model.js). The built-in guide chooses tools. [Quantumfied Chat](https://huggingface.co/shafire/Quantumfied-Chat-5M-GGUF) is a separate experimental GGUF tutor.
 
