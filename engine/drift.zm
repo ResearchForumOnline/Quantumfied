@@ -1,0 +1,24 @@
+# Sensitivity calculation for the alternating E cell only.
+# A phase offset in thousandths of a degree per accepted event.
+# An independent probability of flipping the final classical outcome in ppm.
+# No stochastic model for energy loss or controller failure is assumed.
+fn main(millideg: i64, ppm: i64):
+    assert(millideg >= -5000)
+    assert(millideg <= 5000)
+    assert(ppm >= 0)
+    assert(ppm <= 500000)
+    for j in range(4):
+        let n = (j&1)*21+(j>>1)*120
+        let offset = f64(millideg) * 0.000017453292519943296
+        let read = f64(ppm) / 1000000.0
+        qinit(1)
+        h(0)
+        let p = 0
+        for event in range(n):
+            let raw = raw14(z5(18-9*p))
+            rz(0,f64(unv14(raw))*0.08726646259971647 + offset)
+            p = p ^ 1
+        h(0)
+        let clean = prob(j>>1)
+        let adjusted = read+(1.0-2.0*read)*clean
+        print("DRIFT",n,clean,adjusted)

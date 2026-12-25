@@ -1,0 +1,52 @@
+# Certify the two digital control words and demonstrate the single wire
+# tradeoff for E. All bit corruptions up to weight two are enumerated.
+fn main():
+    let corrected = 0
+    let flagged = 0
+    for i in range(2):
+        let a = 18 - i*9
+        let w = raw14(z5(a))
+        assert(unv14(w) == a)
+        assert(recover14(w) == a)
+        for mask in range(16384):
+            if popcount(mask) <= 2:
+                let received = w ^ mask
+                assert(recover14(received) == a)
+                corrected += 1
+            if popcount(mask) == 3:
+                if valid14(w ^ mask) == 0:
+                    flagged += 1
+    assert(corrected == 212)
+    assert(flagged == 728)
+    print("DIGITAL",corrected,flagged)
+    for n in range(142):
+        let p = 0
+        let classical = 0
+        qinit(1)
+        h(0)
+        for event in range(n):
+            let word = raw14(z5(18 - 9*p))
+            rz(0,f64(unv14(word))*0.08726646259971647)
+            p = p ^ 1
+            classical = (classical+1)%13
+        h(0)
+        assert(fabs(prob(0)+prob(1)-1.0)<0.000000001)
+        let target = -1
+        if n == 0:
+            target = 0
+        if n == 21:
+            target = 1
+        if n == 120:
+            target = 2
+        if n == 141:
+            target = 3
+        if target >= 0:
+            assert(p == (target & 1))
+            assert(fabs(prob(target>>1)-1.0)<0.000000001)
+            assert((classical >> 3)+ (classical & 2) == target)
+            print("PROMISE",n,p,prob(target>>1),classical)
+        if n == 16:
+            assert(p == 0)
+            assert(prob(0) > 0.999999999)
+            print("ALIAS",n,0)
+    print("OK")

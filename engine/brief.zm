@@ -1,0 +1,25 @@
+# Explicitly selected, bounded experiment metadata for the optional tutor.
+fn main(n: i64, mode: i64, hybrid: i64, stream: i64, samples: i64, commands: i64):
+    print("Quantumfied QF-1. Event count",n)
+    if mode == 0:
+        print("A alternates 25 and 20 degrees with a 35 degree correction.")
+    if mode == 1:
+        print("B alternates 70 and 65 degrees with a 10 degree correction.")
+    if mode == 2:
+        print("C uses ten controller states for grid rounding.")
+    if mode == 3:
+        print("D uses the same 25 degree phase step each time.")
+    if mode == 4:
+        print("E alternates S and T.")
+    if mode == 5:
+        print("E2 pairs two events into 135 degrees. It stores one bit.")
+    if mode == 6:
+        print("One T per pair with an odd correction of minus 90 degrees.")
+    if mode == 7:
+        print("E4 buffers four events in two bits and commands minus 90 degrees.")
+    if mode == 8:
+        print("E8 buffers eight events in three bits and commands Z.")
+    print("Controller parity flag",hybrid,"Stream flag",stream)
+    print("CPU samples",samples,"Simulated gates",commands)
+    if (n!=0) and (n!=21) and (n!=120) and (n!=141):
+        print("Outside promise. Do not claim a valid classification.")

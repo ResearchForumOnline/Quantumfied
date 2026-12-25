@@ -1,0 +1,116 @@
+# QF-1 transmon design study. Frequencies in MHz, time in ns.
+# Symmetric charge basis -15..15 at zero offset. Sturm bisection.
+fn level(j: f64, c: f64, index: i64) -> f64:
+    let lo = -j-1.0
+    let hi = j+901.0*c
+    for m in range(58):
+        let mid = (lo+hi)/2.0
+        let d = 0.0
+        let count = 0
+        for z in range(31):
+            let a = z-15
+            let x = 4.0*c*f64(a*a)-mid
+            if z > 0:
+                x = x-0.25*j*j/d
+            if fabs(x)<0.000000000001:
+                x = -0.000000000001
+            if x < 0.0:
+                count += 1
+            d = x
+        if count <= index:
+            lo = mid
+        else:
+            hi = mid
+    return (lo+hi)/2.0
+
+# A symmetric split step evolves complex amplitudes under the resonant
+# 3-level rotating Hamiltonian. The leakage coupling is sqrt(2) times 01.
+# The frame accumulator ends in a V14 codeword. It stores an eighth-turn
+# index, distinct from the individual five-degree E4 command payloads.
+fn main(n: i64, ej: i64, ec: i64, length: i64, shape: i64, spacing: i64, density: i64):
+    assert(n>=0 and n<=4095)
+    assert(ej>=10000 and ej<=22000 and ec>=180 and ec<=330)
+    assert(length>=4 and length<=40 and spacing>=0 and spacing<=1000)
+    assert(shape==0 or shape==1)
+    assert(density>=4 and density<=192)
+    let e0 = level(f64(ej),f64(ec),0)
+    let e1 = level(f64(ej),f64(ec),1)
+    let e2 = level(f64(ej),f64(ec),2)
+    let w = e1-e0
+    let alpha = e2-e1-w
+    print("MHZ",w,e2-e1,alpha)
+    let r = 0
+    let k = 0
+    let tx = 0
+    for i in range(n+1):
+        let angle = 0
+        if i == n:
+            angle = 27*(r//2)+18*(r%2)
+            if angle>36:
+                angle = angle-72
+        else:
+            r = (r+1)&3
+            if r==0:
+                angle = -18
+        if angle!=0:
+            let v = raw14(z5(max(angle,0-angle)))
+            assert(valid14(v))
+            let tick = (1-2*(angle<0))*unv14(v)
+            k = (k+8+tick//9)&7
+            tx += 1
+    let code = raw14(z5(k))
+    assert(valid14(code))
+    let theta = f64(unv14(code))*pi/4.0
+    let steps = length*density
+    let det = 2.0*pi*alpha/1000.0
+    let a = 0.5*det/f64(density)
+    let ac = cos(a)
+    let az = sin(a)
+    let x0 = 1.0
+    let y0 = 0.0
+    let x1 = 0.0
+    let y1 = 0.0
+    let x2 = 0.0
+    let y2 = 0.0
+    let root = sqrt(2.0)
+    let peak = 0.0
+    for pulse in range(2):
+        let direction = f64(1-2*pulse)
+        for i in range(steps):
+            let env = 1.0
+            if shape == 1:
+                env = 1.0-cos(2.0*pi*(f64(i)+0.5)/f64(steps))
+            let phi = direction*env*pi/(4.0*f64(steps))*sqrt(3.0)
+            let u = sin(phi)/sqrt(3.0)
+            let v = (1.0-cos(phi))/3.0
+            let xr = ac*x2+az*y2
+            let yr = ac*y2-az*x2
+            let b = x0-root*xr
+            let g = y0-root*yr
+            let t = u*x1+v*b
+            let l = u*y1+v*g
+            x0 = x0-t
+            y0 = y0-l
+            x1 = (1.0-3.0*v)*x1+u*b
+            y1 = (1.0-3.0*v)*y1+u*g
+            xr = xr+root*t
+            yr = yr+root*l
+            x2 = ac*xr+az*yr
+            y2 = ac*yr-az*xr
+            let leak = x2*x2+y2*y2
+            if leak > peak:
+                peak = leak
+        let p0 = x0*x0+y0*y0
+        let p1 = x1*x1+y1*y1
+        let p2 = x2*x2+y2*y2
+        assert(fabs(p0+p1+p2-1.0)<0.00000001)
+        print("PULSE",pulse,p0,p1,p2)
+        if pulse==0:
+            let arg = 2.0*theta-det*f64(spacing*n)
+            let tx1 = cos(theta)*x1-sin(theta)*y1
+            let tx2 = cos(arg)*x2-sin(arg)*y2
+            y1 = sin(theta)*x1+cos(theta)*y1
+            y2 = sin(arg)*x2+cos(arg)*y2
+            x1 = tx1
+            x2 = tx2
+    print("FRAME",k,code,r,tx,peak)

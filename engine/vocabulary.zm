@@ -1,0 +1,8 @@
+# Generate and validate the signed V14 quantization alphabet for the guide.
+fn main():
+    for i in range(31):
+        let value = i-15
+        let word = pack5(value)
+        assert(valid14(word))
+        print(value,word)
+

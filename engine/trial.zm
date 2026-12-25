@@ -1,0 +1,36 @@
+# Paired shots on the same two measured bits, with a known expected bit.
+# This program is descriptive. Repeat the whole experiment to measure drift.
+fn main(counts: vec, a: i64, b: i64, target: i64):
+    assert(len(counts)==512)
+    assert(a>=0)
+    assert(b>=0)
+    assert(a<9)
+    assert(b<9)
+    assert(a!=b)
+    assert(target==0 or target==1)
+    let n=0
+    let hits=zeros(2)
+    let wins=zeros(2)
+    for j in range(512):
+        let c=counts[j]
+        assert(c>=0)
+        assert(c<=1000000000)
+        let ca=((j>>a)&1)==target
+        let cb=((j>>b)&1)==target
+        hits[0]=hits[0]+ca*c
+        hits[1]=hits[1]+cb*c
+        wins[0]=wins[0]+ca*(1-cb)*c
+        wins[1]=wins[1]+cb*(1-ca)*c
+        n+=c
+    assert(n>1)
+    let z=1.959963984540054
+    let t=f64(n)
+    for i in range(2):
+        let p=f64(hits[i])/t
+        let scale=1.0+z*z/t
+        let centre=(p+z*z/(2.0*t))/scale
+        let radius=z*sqrt((p*(1.0-p)+z*z/(4.0*t))/t)/scale
+        print("RATE",i,n,hits[i],p,centre-radius,centre+radius)
+    let delta=f64(wins[1]-wins[0])/t
+    let se=sqrt((f64(wins[0]+wins[1])/t-delta*delta)/(t-1.0))
+    print("PAIRED",wins[0],wins[1],delta,se)

@@ -1,0 +1,39 @@
+<section id="chip" hidden>
+<style>
+#chip .trackline{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:12px}#chip .node{flex:1;min-width:134px;background:#0c3038;border-radius:8px;padding:12px;color:#acddd7;font-size:13px}#chip .node b{display:block;font-size:18px;color:white;font-weight:600;margin-bottom:4px}#chip .node span{font:13px Consolas,monospace;color:#ffca92;display:block;overflow-wrap:anywhere}#chip .rail{margin:4px 0}#chip .sp{margin-top:14px}#chipGrid .panel{height:fit-content}#chip .seg button{font-size:14px}nav{gap:16px;flex-wrap:wrap}nav button{font-size:14px}#chip p{font-size:14px}#chip .scoreline{grid-template-columns:75px 1fr 86px}#chip .boardtext{font-family:Consolas,monospace;color:#27565e}#chip .twocol{gap:10px}@media(max-width:715px){nav{gap:11px}nav button{padding-top:6px;padding-bottom:6px;font-size:13px}#chip .node{min-width:118px}}
+</style>
+<h1>Inside the QF-1 chip design</h1>
+<p class="intro">Follow a V14 command from the controller to a three-level superconducting qubit. This is an unbuilt circuit model. The separate Tuna-9 records test the gate sequences.</p>
+<div class="grid" id="chipGrid"><div class="panel">
+<span class="label">E4 controller</span>
+<label for="cn">Events before finish</label><input id="cn" type="number" min="0" max="4095" value="141" required>
+<div class="seg" id="quickcounts"><button>0</button><button>21</button><button>120</button><button>141</button></div>
+<div class="actions sp"><button id="nextEvent">+1 event</button><button id="same">Use simulator count</button></div>
+<h3 class="sp">Transmon parameters</h3>
+<div class="twocol"><div><label for="ej">EJ/h · MHz</label><input id="ej" type="number" min="10000" max="22000" value="14000" required></div><div><label for="ec">EC/h · MHz</label><input id="ec" type="number" min="180" max="330" value="250" required></div></div>
+<div class="twocol"><div><label for="ns">Pulse · ns</label><input id="ns" type="number" min="4" max="40" value="12" required></div><div><label for="spaceNs">Event gap · ns</label><input id="spaceNs" type="number" min="0" max="1000" value="4" required></div></div>
+<button id="runChip" class="primary">Compare two pulses</button><div class="actions sp"><button id="defaultChip">Reset</button><button id="modelCSV">Save results</button></div>
+<details class="sp"><summary>What does the model assume?</summary><p>One fixed-frequency transmon, a resonant drive, zero charge offset and a separate readout channel. EJ sets the junction energy. EC sets total effective capacitance. A 31-state charge calculation finds the levels. Two opposite quarter-turn pulses enclose the event stream.</p><p>In the rotating frame an unwanted transition can populate level 2. A larger gap changes its relative phase. The model includes coherent leakage. It excludes cooling, relaxation, dephasing, pulse distortion, readout errors, packaging and resonator dynamics. The values are design choices, independent of Tuna-9 calibration.</p></details>
+</div><div class="stack">
+<div class="panel"><span class="label">Controller and signal path · logical schematic</span><div id="flow"></div><div class="flag" id="claim"></div>
+<p class="sub note">The optional local register combines phase updates at finish. Zero is skipped. A receiver must start at zero. Each individual E4 command uses a sign and V14 magnitude in 5° ticks. The final frame uses V14 in 45° units.</p>
+</div>
+<div class="panel"><h2>What leaks out of the qubit?</h2><div id="levels"></div><div id="leakage"></div>
+<p class="sub note">The flat and raised cosine pulses have equal area and duration. P(2) is the final probability outside the two computational levels. A smaller value can coexist with a wrong answer. All values are simulated.</p>
+<div class="actions"><button id="loadTransmon">Edit the ZMath model</button><button id="getModel">Save .zm</button><button id="getBinary">Save .zmb</button><button id="getLogic">Save Verilog</button></div></div>
+<div class="panel"><span class="label">Design test · local simulation</span>
+<h2>Which pulse meets your limits?</h2>
+<p>Run the ZMath model for 0, 21, 120 and 141 events. Compare both shapes at 8, 12, 16 and 20 ns. Each option must pass on every count. This uses the energy settings and event gap above.</p>
+<div class="twocol"><div><label for="goalRate">Minimum correct · %</label><input id="goalRate" type="number" min="0" max="100" step="any" value="99.5" required></div><div><label for="goalLeak">Maximum final P(2) · %</label><input id="goalLeak" type="number" min="0" max="100" step="any" value="0.02" required></div></div>
+<div class="actions"><button class="primary" id="sweepPulse">Test 32 cases</button><button id="exportPulse" disabled>Save all cases</button><button id="selectPulse" hidden>Use duration</button></div>
+<div id="pulseResult" role="status" class="sub">The shortest passing duration wins. A tie favours the higher minimum success rate.</div><div id="pulseTable"></div>
+<p class="sub note">These limits apply to the assumed three-level system. Hardware calibration, noise and readout error can change the ranking.</p>
+</div>
+<div class="panel"><h2>Is the counter worth simulating?</h2>
+<p>If you only need the four labels, read bits 3 and 0 of a four-bit counter. Use this simulation to study leakage, controller traffic and device errors.</p>
+<div id="speedTable"></div><p class="sub note">Fixed Windows x64 results. Medians of 15 runs with 4,096 inputs, including ZMath process startup. All four produced the expected labels. This test used ideal probabilities without sampling. Cell counts are generic logic from Yosys. The local frame timing used separate counters.</p>
+<details class="sp"><summary>Where the controller got smaller</summary><p>A local design with separate registers used 65 generic cells. Sharing one four-bit state reduced this to 45. Its bounded verification covers 24 steps. A direct hardware decoder used 10 cells. No fabrication, size or energy measurement is implied.</p></details>
+</div>
+<div class="panel"><h2>Control words and classical comparison</h2><p id="wireTrace" class="sub"></p><div id="traceTable"></div>
+<details class="sp"><summary>Is the local register smaller?</summary><p>Generic Yosys synthesis used 15 cells for streaming E4, 65 for a local frame with separate counters and 45 for a shared four-bit state. A direct classical four-bit decoder used 10 cells. The qubit, readout, analogue electronics and cooling are outside those numbers.</p><p>The local frame is only valid if the qubit has no intermediate noncommuting operations. Reducing packet count cannot establish an energy or speed improvement. At 141 events, the data lines change 16 times with E4 and 14 times with the local frame under a held-bus model.</p></details></div>
+</div></div></section>

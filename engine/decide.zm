@@ -1,0 +1,19 @@
+# Plain numeric decision rule for a fixed, independently inspectable design screen.
+# Eight rows in time-major order. Probabilities use units of one billionth.
+fn main(low: vec, high: vec, target: i64, ceiling: i64):
+    assert(len(low)==8 and len(high)==8)
+    assert(target>=0 and target<=1000000000)
+    assert(ceiling>=0 and ceiling<=1000000000)
+    let pick = -1
+    let total = 0
+    for i in range(8):
+        assert(low[i]>=0 and low[i]<=1000000000)
+        assert(high[i]>=0 and high[i]<=1000000000)
+        if low[i]>=target and high[i]<=ceiling:
+            total += 1
+            if pick < 0:
+                pick = i
+            else:
+                if (i>>1)==(pick>>1) and low[i]>low[pick]:
+                    pick = i
+    print("SELECT",pick,total)

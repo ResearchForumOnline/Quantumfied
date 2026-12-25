@@ -1,0 +1,11 @@
+# Build all 31 x 91 damaged-word pairs for a controlled two-bit test.
+# The output is a test fixture. It is not an unconditional file repair tool.
+fn main():
+    for i in range(31):
+        let w=pack5(i-15)
+        for bit in range(14):
+            for k in range(bit):
+                let bad=w^(1<<bit)^(1<<k)
+                let restored=raw14(z5(recover14(bad)))
+                assert(restored==w)
+                print(bad,restored)

@@ -1,0 +1,8 @@
+# Count repeated readings into histogram bins with a vector.
+fn main():
+    let counts = zeros(4)
+    for i in range(100):
+        counts[i % 4] += 1
+    for i in range(4):
+        print("Bin",i,counts[i])
+        assert(counts[i] == 25)

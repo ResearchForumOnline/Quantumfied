@@ -1,0 +1,82 @@
+# QF-1 square clock. Phase k gives an angle k*pi/4.
+# The position is on the boundary of a square inscribed in the unit circle.
+fn main(n: i64, task: i64):
+    assert(n >= 0)
+    assert(n <= 4095)
+    assert(task >= 0)
+    assert(task <= 3)
+    let p = 0
+    let k = 0
+    let cycles = 0
+    let a = 0.7853981633974483
+    if task == 1:
+        print("qubits 9")
+        print("h 3")
+        print("h 5")
+        print("h 6")
+        print("x 8")
+        print("barrier")
+    if task == 2:
+        print("qubits 1")
+        print("h 0")
+    if task == 3:
+        qinit(1)
+        h(0)
+    for event in range(n):
+        # k is used only for visualization and the two endpoint controls.
+        k = (k+2-p) & 7
+        if p == 1:
+            # The actual online pair circuit uses only p and a constant word.
+            let word = raw14(z5(27))
+            let ticks = unv14(word)
+            cycles += 1
+            if task == 1:
+                print("rz",3,f64(ticks)*0.08726646259971647)
+                print("barrier")
+            if task == 2:
+                print("rz",0,f64(ticks)*0.08726646259971647)
+                print("barrier")
+            if task == 3:
+                rz(0,f64(ticks)*0.08726646259971647)
+        p = 1-p
+    if p == 1:
+        cycles += 1
+        if task == 1:
+            print("s 3")
+        if task == 2:
+            print("s 0")
+        if task == 3:
+            rz(0,2.0*a)
+    if task == 1:
+        if k != 0:
+            print("rz",5,f64(k)*a)
+        print("rz",6,f64((k+1)&7)*a)
+        print("barrier")
+        print("h 3")
+        print("h 5")
+        print("h 6")
+        print("probs")
+    if task == 2:
+        print("h 0")
+        print("probs")
+    if task == 3:
+        h(0)
+        print("PAIR",p,cycles,prob(0),prob(1))
+    if task == 0:
+        let x = 1
+        let y = 1
+        if k == 2:
+            x = 0
+        if k == 6:
+            x = 0
+        if k == 0:
+            y = 0
+        if k == 4:
+            y = 0
+        if k >= 3:
+            if k <= 5:
+                x = -1
+        if k >= 5:
+            y = -1
+        let along = f64(x)/sqrt(f64(x*x+y*y))
+        print("SQUARE",n,p,k,x,y,(1.0+along)/2.0,cycles)

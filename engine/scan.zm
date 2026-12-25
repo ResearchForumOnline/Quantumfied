@@ -1,0 +1,11 @@
+# An ideal phase sweep on a single qubit. Output is angle and probability.
+fn main(intervals: i64):
+    assert(intervals>0)
+    assert(intervals<=1000)
+    for i in range(intervals+1):
+        let d = 360.0*f64(i)/f64(intervals)
+        qinit(1)
+        h(0)
+        rz(0,d*pi/180.0)
+        h(0)
+        print(d,prob(1))

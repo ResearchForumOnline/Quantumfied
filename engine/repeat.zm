@@ -1,0 +1,59 @@
+# Held-out wire swap of the original paired E and the four-event version.
+# Emit a rotation using the V14 magnitude in 5 degree ticks. +/-180 uses Z.
+fn emitstep(wire: i64, tick: i64):
+    if tick == 36:
+        print("z",wire)
+    else:
+        if tick != 0:
+            let payload = max(tick,0-tick)
+            let word = raw14(z5(payload))
+            assert(valid14(word))
+            let sign = 1
+            if tick < 0:
+                sign = -1
+            print("rz",wire,f64(sign*unv14(word))*0.08726646259971647)
+fn main(n: i64,swap: i64):
+    assert(n >= 0)
+    assert(n <= 141)
+    assert(swap >= 0)
+    assert(swap <= 1)
+    let two = 1+2*swap
+    let four = 3-2*swap
+    let p = 0
+    let r = 0
+    let visual = 0
+    print("qubits 9")
+    print("h 1")
+    print("h 3")
+    print("h 5")
+    print("h 6")
+    print("x 8")
+    print("barrier")
+    for event in range(n):
+        visual = (visual + 2 - p) & 7
+        p = 1-p
+        r = (r+1) & 3
+        if p == 0:
+            emitstep(two,27)
+            if r == 0:
+                emitstep(four,-18)
+            print("barrier")
+    emitstep(two,p*18)
+    let tail = (r//2)*27+(r%2)*18
+    if tail > 36:
+        tail = tail-72
+    emitstep(four,tail)
+    let endpoint = visual*9
+    if endpoint > 36:
+        endpoint = endpoint-72
+    emitstep(5,endpoint)
+    let probe = (visual+1)*9
+    if probe > 36:
+        probe = probe-72
+    emitstep(6,probe)
+    print("barrier")
+    print("h 1")
+    print("h 3")
+    print("h 5")
+    print("h 6")
+    print("probs")

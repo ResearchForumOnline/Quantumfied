@@ -1,0 +1,56 @@
+# Reduce a real Tuna-9 histogram. Nine bits, rightmost q0.
+# Series 0 stream, 1 folded, 2 crossover, 3 paired, 4 geometry.
+fn main(bins: vec, series: i64, truth: i64, layout: i64):
+    assert(len(bins) == 512)
+    assert(series >= 0)
+    assert(series <= 4)
+    let total = 0
+    let ones = zeros(9)
+    let hits = zeros(8)
+    let twin = zeros(4)
+    for sample in range(512):
+        let weight = bins[sample]
+        assert(weight >= 0)
+        total += weight
+        if weight > 0:
+            for w in range(9):
+                ones[w] = ones[w] + weight*((sample>>w)&1)
+            if series <= 1:
+                for i in range(4):
+                    let wire = 2*i+1
+                    if wire == 7:
+                        wire = 8
+                    let mode = (i+layout)%4
+                    let xorbit = 1
+                    if mode == 1:
+                        xorbit = 0
+                    let high = (sample>>wire)&1
+                    let witness = (sample>>(2*i))&1
+                    if (high^(xorbit&(truth&1))) == (truth>>1):
+                        hits[i] = hits[i] + weight
+                    if witness + 2*(high^(xorbit&witness)) == truth:
+                        twin[i] = twin[i] + weight
+            if series == 2:
+                for i in range(8):
+                    let wire = i
+                    if wire == 7:
+                        wire = 8
+                    if ((sample>>wire)&1) == (truth>>1):
+                        hits[i] = hits[i] + weight
+    assert(total > 0)
+    print("N",total)
+    for w in range(9):
+        print("WIRE",w,ones[w])
+    if series <= 1:
+        for i in range(4):
+            print("ARM",i,(i+layout)%4,hits[i],twin[i])
+    if series == 2:
+        for i in range(8):
+            print("ARM",i,1+3*((i+layout)%2),hits[i],0)
+    if series == 3:
+        let q = ones[3]
+        let endpoint = ones[5]
+        if truth < 2:
+            q = total-q
+            endpoint = total-endpoint
+        print("PAIRED",q,endpoint,ones[6],ones[8])

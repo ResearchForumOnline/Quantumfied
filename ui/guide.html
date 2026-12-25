@@ -1,0 +1,24 @@
+<section id="guide">
+<style>
+#guide .askline{display:flex;gap:9px;align-items:stretch;margin:13px 0 8px}
+#guide .askline input{min-width:0;flex:1;background:#fff;color:#193b3f;margin:0;padding:13px}
+#guide .askline button{margin:0;min-width:104px;width:auto}#guide .askline button:disabled{opacity:.6}
+#guide .start{background:#10363d;color:#f2faf8;border:0;padding:23px 25px}#guide .start .label,#guide .start .sub{color:#a5d9d1}#guide .start button{background:#1d474d;border:1px solid #538386;color:#e8faf5}
+#guide .start button:hover{background:#2d6265}#guide .start .primary{background:#9aedcf;color:#113d39}#guide .start .primary:hover{background:#c5ffe8}
+#guide .start h1{color:white;line-height:1.2;font-size:26px;margin:6px 0 8px}#guide .suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+#guide .suggestions button{font-size:14px;min-height:36px;padding:7px 12px}#guide .gcols{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}#guide .gcols>*{min-width:0}#guide p{margin:7px 0 12px}#guide .gtitle{font-size:21px;letter-spacing:-.45px;line-height:1.3;margin:8px 0;color:#0b3d40}#guide .auditstep{border-top:1px solid #dce5e2;margin:12px 0 0;padding:12px 0 0;font-size:14px;display:grid;grid-template-columns:29px 1fr;gap:8px}#guide .number{background:#e4f6ef;border-radius:6px;color:#086956;font-weight:600;text-align:center;padding:3px 0;align-self:start}#guide .auditstep b{display:block;margin-bottom:3px}#guide .call{margin-top:14px;background:#edf6f2;border-left:3px solid #0d806b;padding:12px 14px;font-size:14px}#guide .auditstep p{margin:0}#guide summary{cursor:pointer}#guide .smallprint{margin-top:16px;font-size:13px;color:#4b6366}
+@media(max-width:760px){#guide .gcols{grid-template-columns:1fr}#guide .start{padding:17px}#guide .askline{flex-wrap:wrap}#guide .askline input{flex-basis:100%}#guide .askline button{flex:1}#guide .start h1{font-size:23px}}
+</style>
+<div class="panel start">
+<span class="label">QF-1 · Local research agent</span>
+<h1>What should we test?</h1>
+<p>Start with the automatic check or ask about the chip. Everything here runs on your computer.</p>
+<form class="askline" id="localQuery"><input id="guideText" maxlength="240" aria-label="Ask the offline guide" autocomplete="off" placeholder="Try “Find the shortest pulse” or “Show me real results”"><button type="submit" class="primary" id="askGuide">Ask locally</button></form>
+<div class="suggestions"><button data-go="auto">Run all checks</button><button data-go="pulse">Find a pulse</button><button data-go="hardware">Real results</button><button data-go="replay">Replay hardware</button><button data-go="cache">Run V14 batch</button><button data-go="count">Try a count</button><button data-go="classical">Is it faster?</button><button data-go="traffic">Chip size</button><button data-go="fusion">Fusion</button><button data-go="code">Get the code</button><button data-go="faults">Test V14</button></div>
+</div>
+<div class="gcols">
+<div class="panel"><span id="glabel" class="label">Simulation · automatic check</span><div id="agentAnswer" aria-live="polite">Preparing the ZMath simulator…</div><div class="actions" id="gActions"></div><div class="sub" id="gStatus" role="status"></div></div>
+<div class="panel"><span class="label">How it decides</span><div id="gLog"></div><div class="call">Your PC runs the model. Physical measurements come from saved Tuna-9 jobs. The guide cannot spend credits, submit jobs or publish anything.</div></div>
+</div>
+<details class="smallprint"><summary>About the local model and its limits</summary><p>The optional text box uses a small language model trained specifically to choose a tool. It understands short English requests. Its 5,139,200 parameters use ZMath V14 words and row scales. It selected 55 of 60 intended actions on a small developer-written test. A wrong choice is possible. Pick a button to correct it. The buttons and automatic check work without text generation.</p><p>ZMath Code computes the simulation and selects a setting. Explanations use templates with those results. The CPU runs the assistant. The separate Help &amp; OpenAI tab can send a question only when you choose to use the desktop API connection.</p></details>
+</section>

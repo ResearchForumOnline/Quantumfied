@@ -1,0 +1,43 @@
+# Reference for a deterministic sensitivity sweep. One ideal phase qubit.
+# Return endpoints and selected rows for any finer grid. Angles in degrees.
+fn main(n: i64, points: i64):
+    assert(points>=3 and points<=1048576)
+    assert(n==0 or n==21 or n==120 or n==141)
+    let state = 0
+    let k = 0
+    let tx = 0
+    let previous = 0
+    let toggles = 0
+    for event in range(n+1):
+        let a = 0
+        if event<n:
+            state = (state+1)&3
+            if state==0:
+                a = -18
+        else:
+            a = 27*(state//2)+18*(state%2)
+        if a!=0:
+            let w = raw14(z5(max(a,0-a)))
+            let packet = w+((a<0)<<14)
+            toggles += popcount(previous^packet)
+            previous = packet
+            let delta = (1-2*(a<0))*unv14(w)
+            k = (k+8+delta//9)&7
+            tx += 1
+    let frame = raw14(z5(k))
+    let local = k!=0
+    let target = n>=120
+    assert(k==target*4)
+    print("TABLE",n,tx,local,frame,toggles+popcount(previous),local*2*popcount(frame))
+    for i in range(9):
+        let pos = (points-1)*i//8
+        let bias = (2.0*(f64(pos)+0.5)/f64(points)-1.0)*pi/180.0
+        for arm in range(2):
+            let pushes = tx
+            if arm==1:
+                pushes = local
+            qinit(1)
+            h(0)
+            rz(0,f64(unv14(frame))*pi/4.0+f64(pushes)*bias)
+            h(0)
+            print("REF",pos,arm,prob(target))

@@ -1,0 +1,25 @@
+# Independent physical pair comparison on the same raw shots.
+fn main(bins: vec,target: i64,swap: i64):
+    assert(len(bins)==512)
+    let two = 1+2*swap
+    let four = 3-2*swap
+    let win = 0
+    let loss = 0
+    let both = 0
+    let neither = 0
+    let endpoint = 0
+    let probe = 0
+    let sentinel = 0
+    for j in range(512):
+        let weight = bins[j]
+        let a = ((j>>two)&1)==target
+        let b = ((j>>four)&1)==target
+        win += (1-a)*b*weight
+        loss += a*(1-b)*weight
+        both += a*b*weight
+        neither += (1-a)*(1-b)*weight
+        endpoint += (((j>>5)&1)==target)*weight
+        probe += ((j>>6)&1)*weight
+        sentinel += ((j>>8)&1)*weight
+    assert(win+loss+both+neither==32768)
+    print("MATCH",two,four,win,loss,both,neither,endpoint,probe,sentinel)

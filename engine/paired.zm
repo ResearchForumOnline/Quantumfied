@@ -1,0 +1,41 @@
+# QF-1 pair compression. Only p is retained between accepted events.
+# CPU sample mode. The square program can export the same circuit.
+fn main(n: i64, shots: i64, seed: i64):
+    assert(n >= 0)
+    assert(n <= 4095)
+    assert(shots >= 1)
+    assert(shots <= 1000000)
+    assert(seed >= 1)
+    let p = 0
+    let a = 0.08726646259971647
+    let paircmd = raw14(z5(27))
+    let flushcmd = raw14(z5(18))
+    qinit(1)
+    h(0)
+    for event in range(n):
+        if p == 1:
+            rz(0,a*f64(unv14(paircmd)))
+        p = 1-p
+    if p == 1:
+        rz(0,a*f64(unv14(flushcmd)))
+    h(0)
+    let count = gates()
+    let bins = qsample(shots,seed)
+    let truth = -1
+    if n == 0:
+        truth = 0
+    if n == 21:
+        truth = 1
+    if n == 120:
+        truth = 2
+    if n == 141:
+        truth = 3
+    print("CELL",5,n,1,1,((n//2)*27+p*18)%72,p,count,truth,p)
+    print("BIN",p,prob(0),bins[0],0)
+    print("BIN",p+2,prob(1),bins[1],1)
+    print("WORDS",paircmd,flushcmd)
+    assert(bins[0]+bins[1]==shots)
+    if truth >= 0:
+        print("PASS",bins[truth>>1],shots)
+    else:
+        print("ALIAS")

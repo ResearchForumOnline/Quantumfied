@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>Quantumfied  ·  QF-1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#132f36;background:#f4f5f2}main,header>div,footer{max-width:1190px;margin:auto;padding:0 30px}header{color:#f6faf9;background:#0e2d34}header>div,.row,nav{display:flex;align-items:center;gap:14px}.row,header>div{justify-content:space-between;flex-wrap:wrap}header>div{padding-top:17px;padding-bottom:17px}.logo{font-size:22px;font-weight:650;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}.logo i{width:31px;height:31px;border:1px solid #83ead1;border-radius:100%;display:grid;place-items:center}.logo i:after{content:'';width:19px;height:19px;border:1px solid #83ead1;background:radial-gradient(circle,#ffaf6a 2px,transparent 3px);transform:rotate(16deg)}
+small,.sub{font-size:13px;color:#577079}.label,th,.mono,output,pre,.tag{font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}.tag,.label,th{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}.tag{color:#9be4d1}.label{color:#287569}nav{gap:22px;overflow:auto;border-bottom:1px solid #ccd6d4;margin-bottom:22px}button,select,input{font:inherit;color:inherit;border:1px solid #b6c8c9;background:#fff;border-radius:7px;padding:9px 12px;max-width:100%;min-width:0}button{font-weight:600;cursor:pointer}button:hover{background:#e7f6f0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e59852;outline-offset:2px}button.primary,button[aria-pressed=true]{background:#08695f;color:white;border-color:#08695f}.primary{width:100%;margin-top:18px}nav button{border:none;background:none;border-bottom:3px solid transparent;padding:15px 2px 12px;border-radius:0;color:#607779;white-space:nowrap}nav button[aria-current=true]{color:#0b635a;border-color:#0b7569}h1,h2,h3,p{margin:0}h1{font-weight:650;letter-spacing:-1px;font-size:clamp(25px,3vw,35px)}h2{font-size:20px;letter-spacing:-.4px;font-weight:650}h3{font-weight:600;font-size:16px}p{margin:6px 0 13px}.intro{margin:0 0 20px;color:#526a70}.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}.panel{border:1px solid #d6dfdd;border-radius:14px;padding:21px;background:white;min-width:0}.stack{display:grid;gap:16px;min-width:0;align-content:start}label{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}input,select{width:100%}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}.seg button{padding:6px 5px}.board{color:white;background:#0c3038;background-image:radial-gradient(#34606a 0.65px,transparent 0.75px);background-size:14px 14px;border-color:#173e49;display:grid;grid-template-columns:1fr minmax(210px,43%);gap:12px;align-items:center}.board svg{width:100%;max-height:275px}.board .sub{color:#b7cfce}.board strong{display:block;font-size:28px;font-weight:550;letter-spacing:-.7px;margin:6px 0}.board .info{border-top:1px solid #426169;padding:10px 0}.board output{color:#a8edd8;font-size:15px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 7px;border-bottom:1px solid #e4ebe9;text-align:right}th{color:#59747b;font-size:11px}td:first-child,th:first-child{text-align:left}tr:last-child td{border:none}.bar{height:8px;background:#eaf0ef;border-radius:4px;overflow:hidden;min-width:46px}.bar i{display:block;height:100%;background:#159680;border-radius:4px}td.track{width:30%}.flag{margin-top:10px;padding:10px;background:#e8f6f0;color:#145c50;border-radius:6px;font-size:14px}.warn,#error{background:#fff0de;color:#904114}#error{padding:12px;border-radius:8px;margin:18px 0}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{font-size:13px;padding:7px 10px}details{font-size:14px}summary{color:#12685e;cursor:pointer;font-weight:600}pre{max-height:250px;overflow:auto;color:#e6f9ff;background:#132f36;border-radius:8px;padding:16px;font-size:13px}.scroll{overflow:auto}footer{padding:24px 30px;font-size:12px;color:#5b7177}footer p{margin:0}.big{font-size:25px;letter-spacing:-.5px;font-weight:600}section[hidden],div[hidden]{display:none}input[type=range]{accent-color:#087367;padding:0}.chipnum{font:600 28px "Segoe UI",sans-serif;fill:white}.foot{font-size:12px;opacity:.88}.note{padding:10px 0 0}.sp{margin-top:18px}#runtime{font-size:12px;white-space:nowrap}#runtime.ready:before{content:"● ";color:#70eac3}
+@media(max-width:880px){.grid{grid-template-columns:265px 1fr}.board{grid-template-columns:1fr}.board svg{height:215px}.panel{padding:15px}.board .info{padding:6px 0}.board strong{font-size:22px}.track{display:none}main,header>div,footer{padding-left:16px;padding-right:16px}}
+@media(max-width:675px){.grid,.twocol.mobile{grid-template-columns:1fr}.row{gap:8px}header>div{gap:4px}#runtime{white-space:normal}.seg button{padding:10px 4px}nav{gap:14px}nav button{font-size:14px}td,th{padding:8px 4px}.board{grid-template-columns:1fr}.mono{font-size:13px}}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.metrics>div{padding:12px 14px;background:#f1f5f4;border-radius:8px}.metrics b{font-size:23px;display:block;font-variant-numeric:tabular-nums}.metrics .selected{background:#e0f5ee;color:#095f51}.metrics .low{background:#fff0de;color:#9b4221}.paired{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scoreline{display:grid;grid-template-columns:42px 1fr 70px;align-items:center;margin-top:9px;gap:10px}.rail{background:#eff3f1;border-radius:3px;height:10px}.rail span{background:#188575;height:100%;display:block;border-radius:3px}.rail span.amber{background:#cf7449}.scoreline b{font-size:13px;font-variant-numeric:tabular-nums;text-align:right}#measured{border-top:3px solid #208274}#flags{font-size:13px}.chiptag{background:#e7f4ee;color:#166955;padding:5px 8px;border-radius:6px;font-size:12px}.rec{max-height:230px;overflow:auto}.rec th{background:#f6f9f7;position:sticky;top:0}.hash{overflow-wrap:anywhere;font-size:11px;margin:12px 0}.mini{font-size:13px;padding:6px 10px}.comparison{padding:12px 0;border-top:1px solid #dce5e3}
+@media(max-width:670px){.metrics b{font-size:18px}.metrics>div{padding:8px 6px}.metrics small{font-size:11px}.paired{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><span class="logo"><i></i>Quantumfied <span class="tag">QF–1</span></span><span id="runtime">Starting the local ZMath machine…</span></div></header>
+<main>
+<nav aria-label="Workspace"><button data-page="guide" aria-current="true">Auto check</button><button data-page="lab" aria-current="false">Simulator</button><button data-page="chip">Chip design</button><button data-page="code">Code</button><button data-page="research">Analyse shots</button><button data-page="data">Hardware evidence</button><button data-page="find">Find schedules</button><button data-page="drift">Noise test</button><button data-page="help">Help &amp; OpenAI</button></nav>
+<div id="error" hidden role="alert"></div>
+<!--guide-->
+<section id="lab" hidden>
+<h1>Four counts on a phase register</h1>
+<p class="intro">Count a stream that can end at 0, 21, 120 or 141 events. Try a different count to see when the same reading can mean two things.</p>
+<div class="grid"><div class="stack"><div class="panel">
+<span class="label">01 / Configure</span>
+<label for="events">Accepted events</label><input id="events" type="number" min="0" max="4095" step="1" value="141">
+<div class="seg" id="picks"><button>0</button><button>21</button><button>120</button><button>141</button></div>
+<label for="design">Rotation schedule</label>
+<select id="design"><option value="5">E2 · Pair compression</option><option value="6">T · Alternate pair</option><option value="7" selected>E4 · Four-event blocks</option><option value="8">E8 · Eight-event blocks</option><option value="4">E · Alternate S and T</option><option value="1">B · Adjusted two-step</option><option value="0">A · Original phase grid</option><option value="2">C · Ten controller states</option><option value="3">D · Fixed increment</option></select>
+<label for="mem">Parity source</label><select id="mem"><option value="1">Controller · one phase qubit</option><option value="0">Witness · two qubits</option></select>
+<label for="fold">Circuit</label><select id="fold"><option value="1">Stream the commands</option><option value="0">Combine rotations at the end</option></select>
+<div class="twocol"><div><label for="shots">CPU samples</label><input type="number" id="shots" value="32768" min="1" max="1000000"></div><div><label for="seed">Random seed</label><input id="seed" type="number" value="42" min="1" max="2147483646"></div></div>
+<button id="run" class="primary">Run on this computer</button>
+<p class="foot note" id="note"></p>
+</div><div class="panel"><h3>Inspect the program</h3>
+<p class="sub">The offline WebAssembly binary runs the embedded ZMath Code source. The circuit file reproduces the quantum register. The controller supplies any classical parity.</p>
+<div class="actions"><button id="saveq">Circuit .zq</button><button id="savezm">Source .zm</button><button id="savecsv">Results .csv</button></div></div></div>
+<div class="stack">
+<div class="panel board">
+<div><span class="tag" id="badge">Phase register</span><strong id="command">Preparing</strong>
+<div class="info"><div class="sub">Applied quantum gates</div><output id="gate"></output></div>
+<div class="info"><div class="sub">Classical parity · phase angle</div><output id="pos"></output></div>
+<div class="info"><div class="sub">ZBA V14 command words</div><output id="words"></output></div></div>
+<div><svg viewBox="0 0 258 252" role="img" aria-label="Normalized phase on the circle and radial projection onto the inscribed square">
+<circle cx="129" cy="120" r="96" fill="#10333b" stroke="#86bdb3" stroke-width="1.4"/>
+<path d="M33 120H225 M129 24V216" stroke="#4b7777" stroke-dasharray="4 5"/><rect x="61.118" y="52.118" width="135.764" height="135.764" fill="#20555b" fill-opacity=".4" stroke="#66e7c1" stroke-width="1.5"/>
+<g font-size="11" fill="#c9e9e4" text-anchor="middle"><text x="129" y="15">+Y</text><text x="129" y="234">−Y</text><text x="15" y="124">−X</text><text x="241" y="124">+X</text></g>
+<line id="pointer" x1="129" y1="120" stroke="#ffbb76" stroke-width="2.5"/><circle id="point" r="5" fill="#ffb474"/>
+<circle id="numback" r="22" fill="#174249" stroke="#86dfca"/><text id="marker" class="chipnum" text-anchor="middle" dominant-baseline="central"></text>
+</svg><div class="actions" style="justify-content:center;color:#17393f"><button id="step">+1 event</button><button id="walk">Play 0–16</button></div></div></div>
+<div class="panel" id="measured"><div class="row"><span class="label">02 / Physical measurement</span><span class="chiptag">Tuna-9 · Recorded</span></div><div id="measuredBody"></div></div>
+<div class="panel">
+<div class="row"><span class="label">03 / Ideal simulation</span><span class="sub" id="meta"></span></div>
+<div id="out" aria-live="polite"></div>
+<div class="flag" id="status"></div>
+<details class="sp"><summary>Inspect gate sequence and binary words</summary><pre id="src"></pre></details>
+</div></div></div></section>
+<section id="find" hidden><h1>Search the 5° grid</h1><p class="intro">For the four allowed totals 0, a, b and a + b, enumerate all 72 × 72 ordered pairs of rotations. The controller tracks parity.</p>
+<div class="grid"><div class="panel"><label for="a">Odd count a</label><input id="a" type="number" min="1" max="999999" value="21"><label for="b">Even count b</label><input id="b" type="number" min="2" max="1000000" value="120"><button id="search" class="primary">Check 5,184 pairs</button><p class="sub note">The simulator uses the original four counts. This search is independent.</p></div>
+<div class="panel"><div id="found"></div><p class="sub note">Ticks range from 0 to 71. Only rotations below 32 ticks map directly into one five-bit payload. XOR means the high-bit reading must be flipped when parity is odd. Distance counts the bits that differ between the two V14 words.</p></div></div></section>
+<section id="drift" hidden><h1>How much phase drift matters?</h1><p class="intro">Apply the same extra angle to every S and T command. Independently flip the final result with a chosen probability. This is a sensitivity model for E.</p>
+<div class="grid"><div class="panel"><label for="offset">Extra angle per event</label><input type="range" id="offset" min="-1000" max="1000" step="5" value="250"><output id="off"></output><label for="read">Readout flip rate</label><input type="range" id="read" min="0" max="200000" step="1000" value="20000"><output id="rr"></output><button class="primary" id="reset">Clear both errors</button></div>
+<div class="panel"><div id="curve"></div><p class="sub note">The same small rotation error accumulates with the event count. The model excludes dephasing, timing faults and controller errors. Comparing a paired schedule requires its own calibration.</p></div></div></section>
+<section id="data" hidden><h1>What the hardware returned</h1><p class="intro">A fixed record of the accompanying Tuna-9 tests. The simulator runs offline and cannot submit a job.</p>
+<div class="panel" id="device"></div><div class="panel sp" id="terminal" hidden></div>
+<div class="panel sp"><div class="row"><h2>Inspect a physical job</h2><span class="chiptag">ZMath replay</span></div>
+<div class="twocol mobile"><div><label for="series">Study</label><select id="series"></select></div><div><label for="receipt">Measurement record</label><select id="receipt"></select></div></div>
+<div id="details" class="sp"></div><div class="actions"><button id="histogram">Save histogram CSV</button><button id="reviewPair" hidden>Analyse this pair</button><button id="summarycsv">Save comparison CSV</button></div></div>
+<div class="panel sp" id="stepSummary"></div>
+<details class="panel sp"><summary>Additional circuit results</summary><div id="other"></div></details>
+<div class="panel sp"><h2>What fits on the desk?</h2><p>The simulator and the controller logic run on an ordinary computer. A physical implementation also needs a qubit, control electronics, a readout chain and platform-specific infrastructure. This test measured circuit outcomes. It has no physical size or energy measurement.</p><p class="sub">A 13-state classical counter solves this same four-count task exactly. Choose that approach when the input is already classical and the only goal is to report the count.</p></div></section>
+<!--extras--></main>
+<footer><p>Quantumfied · Research preview · Shafaet Brady Hussain’s ZMath Code 0.1.9 preview · Local CPU simulation</p><details><summary>Build and licence notices</summary><pre id="notice"></pre></details></footer>
+<script>/*RUNTIME*/</script>
+<script>/*BUNDLE*/</script>
+<script>/*UI*/</script></body></html>

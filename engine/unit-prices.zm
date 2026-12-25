@@ -1,0 +1,12 @@
+# Estimate a small shopping basket using integer pennies.
+fn main():
+    let prices = zeros(3)
+    prices[0] = 125
+    prices[1] = 275
+    prices[2] = 99
+    prices[2] += 1
+    let total = 0
+    for i in range(len(prices)):
+        total += prices[i]
+    print("Total pennies",total)
+    assert(total == 500)

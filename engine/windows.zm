@@ -1,0 +1,114 @@
+# Shorter command streams for the same promise.
+# Mode 0 is the alternative T per pair. Modes 1,2 use blocks of 4,8.
+fn sendgate(q: i64, t: i64, emit: i64):
+    if t != 0:
+        let a = t
+        let sign = 1
+        if t < 0:
+            a = 0-t
+            sign = -1
+        let degrees = 0.7853981633974483*f64(unv14(raw14(z5(a))))*f64(sign)
+        if emit == 1:
+            if t == 4:
+                print("z",q)
+            else:
+                if t == 1:
+                    print("t",q)
+                else:
+                    print("rz",q,degrees)
+        else:
+            rz(0,degrees)
+fn residual(state: i64,mode: i64) -> i64:
+    if mode == 0:
+        return 0-2*state
+    let t = (3*(state//2)+2*(state%2))%8
+    if t > 4:
+        return t-8
+    return t
+fn main(n: i64,mode: i64,task: i64,shots: i64,seed: i64):
+    assert(n >= 0)
+    assert(n <= 4095)
+    assert(mode >= 0)
+    assert(mode <= 2)
+    assert(task >= 0)
+    assert(task <= 2)
+    let wires = zeros(3)
+    wires[0]=1
+    wires[1]=3
+    wires[2]=5
+    let steps = zeros(3)
+    steps[0]=1
+    steps[1]=-2
+    steps[2]=4
+    let state = zeros(3)
+    let emit = 1
+    if task == 0:
+        emit = 0
+        qinit(1)
+        h(0)
+    if task == 1:
+        print("qubits 1")
+        print("h 0")
+    if task == 2:
+        print("qubits 9")
+        for i in range(3):
+            print("h",wires[i])
+        print("h 6")
+        print("x 8")
+        print("barrier")
+    for event in range(n):
+        let used = 0
+        for i in range(3):
+            if (i==mode) | (task==2):
+                state[i] = (state[i]+1)%(2<<i)
+                if state[i] == 0:
+                    let wire = 0
+                    if task == 2:
+                        wire = wires[i]
+                    sendgate(wire,steps[i],emit)
+                    used = 1
+        if used*emit == 1:
+            print("barrier")
+    if task == 2:
+        for i in range(3):
+            sendgate(wires[i],residual(state[i],i),1)
+        sendgate(6,residual(n,1),1)
+        print("barrier")
+        for i in range(3):
+            print("h",wires[i])
+        print("h 6")
+        print("probs")
+    else:
+        sendgate(0,residual(state[mode],mode),emit)
+        if task == 1:
+            print("h 0")
+            print("probs")
+        else:
+            h(0)
+            let cnt = gates()
+            let bins = qsample(shots,seed)
+            let parity = state[mode]&1
+            let truth = -1
+            if n == 0:
+                truth = 0
+            if n == 21:
+                truth = 1
+            if n == 120:
+                truth = 2
+            if n == 141:
+                truth = 3
+            let phase = ((n//(2<<mode))*steps[mode]+residual(state[mode],mode)+32768)%8
+            print("CELL",mode+6,n,1,1,phase*9,state[mode],cnt,truth,parity)
+            print("BIN",parity,prob(0),bins[0],0)
+            print("BIN",parity+2,prob(1),bins[1],1)
+            let mag = max(steps[mode],0-steps[mode])
+            let res = residual(state[mode],mode)
+            if res == 0:
+                print("WORDS",v14(mag))
+            else:
+                print("WORDS",v14(mag),v14(max(res,0-res)))
+            assert(bins[0]+bins[1]==shots)
+            if truth >= 0:
+                print("PASS",bins[truth>>1],shots)
+            else:
+                print("ALIAS")

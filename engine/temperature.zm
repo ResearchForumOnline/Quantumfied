@@ -1,0 +1,4 @@
+# Convert a temperature in degrees Celsius to Fahrenheit.
+fn main(celsius: i64):
+    let f = f64(celsius)*1.8+32.0
+    print("Fahrenheit",f)

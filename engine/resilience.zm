@@ -1,0 +1,31 @@
+# Exhaustive fixed-weight two-bit fault model for the guide alphabet.
+# The baseline is simple bitwise majority after repeating the five bits.
+fn main():
+    let vpass=0
+    let vtotal=0
+    let tpass=0
+    let ttotal=0
+    let vflag=0
+    for i in range(31):
+        let word=pack5(i-15)
+        let payload=unv14(word)
+        let repeated=payload+(payload<<5)+(payload<<10)
+        for bit in range(15):
+            for k in range(bit):
+                let mask=(1<<bit)+(1<<k)
+                if bit<14:
+                    let bad=word^mask
+                    vpass += recover14(bad)==payload
+                    vflag += valid14(bad)==0
+                    vtotal += 1
+                let broken=repeated^mask
+                let a=broken&31
+                let b=(broken>>5)&31
+                let c=(broken>>10)&31
+                let majority=(a&b)|(b&c)|(a&c)
+                tpass += majority==payload
+                ttotal += 1
+    assert(vtotal==2821 and vpass==vtotal and vflag==vtotal)
+    assert(ttotal==3255 and tpass==2790)
+    print("V14",vpass,vtotal,vflag)
+    print("REPEAT",tpass,ttotal)

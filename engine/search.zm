@@ -1,0 +1,56 @@
+# Search all pairs of 5 degree ticks, including those outside an
+# unsigned V14 direct tick payload. -1 means no alternating solution.
+fn gcd(a: i64,b: i64) -> i64:
+    let x = a
+    let y = b
+    while y > 0:
+        let r = x % y
+        x = y
+        y = r
+    return x
+
+fn sweep(a: i64,b: i64,verbose: i64) -> i64:
+    let fixed = 0
+    let exact = 0
+    let direct = 0
+    let inband = 0
+    let first = -1
+    for u in range(72):
+        for v in range(72):
+            let cycle = u + v
+            let odd = ((a // 2)*cycle + u) % 72
+            let even = ((b // 2)*cycle) % 72
+            if even == 36:
+                if odd % 36 == 0:
+                    exact += 1
+                    if u == v:
+                        fixed += 1
+                    if odd == 0:
+                        direct += 1
+                    if u < 32:
+                        if v < 32:
+                            inband += 1
+                            if first == -1:
+                                first = u*32 + v
+                            if verbose == 1:
+                                print("V14",u,v,odd//36,v14(u),v14(v),popcount(v14(u)^v14(v)))
+    let g = gcd(b//2,72)
+    assert(fixed == 0)
+    if 36 % g == 0:
+        assert(direct == g)
+        assert(exact == 2*g)
+    else:
+        assert(exact == 0)
+    if verbose == 1:
+        print("TOTAL",a,b,exact,direct,inband,fixed)
+    return first
+
+fn main(a: i64, b: i64):
+    assert(a > 0)
+    assert(b > 0)
+    assert(a % 2 == 1)
+    assert(b % 2 == 0)
+    assert(a <= 1000000)
+    assert(b <= 1000000)
+    let first = sweep(a,b,1)
+    print("FIRST",first)

@@ -1,0 +1,82 @@
+{
+ "auto": [
+  "can you do everything for me",
+  "just get me started",
+  "do all tests now",
+  "give me a quick summary",
+  "choose the settings automatically",
+  "please run the checks"
+ ],
+ "pulse": [
+  "find the shortest pulse",
+  "how can I bring leakage down",
+  "check the cosine shape",
+  "pick a duration",
+  "which drive leaks less",
+  "reduce loss to level two"
+ ],
+ "hardware": [
+  "show me what Tuna measured",
+  "have you got actual hardware evidence",
+  "are those shots real",
+  "where did the device run",
+  "quantum inspire test results",
+  "show me the measurements"
+ ],
+ "count": [
+  "let me try 21 events",
+  "set the count to 120",
+  "rotate the square",
+  "simulate the phase wheel",
+  "show a circle with a number",
+  "why does 16 fail"
+ ],
+ "classical": [
+  "does this run faster than my computer",
+  "can we beat a classical pc",
+  "is this simulation a waste of time",
+  "does it have any actual value",
+  "who wins the speed comparison",
+  "how quick is a normal computer"
+ ],
+ "traffic": [
+  "cut down the number of commands",
+  "how many bits do we need",
+  "help shrink this chip",
+  "show smaller controllers",
+  "how many cells are saved",
+  "explain local frame updates"
+ ],
+ "code": [
+  "i need my zmath file",
+  "let me edit this circuit",
+  "export my code",
+  "where can i get the binary",
+  "save this program please",
+  "can i see the zmb"
+ ],
+ "fusion": [
+  "what happened in nottingham",
+  "show the reactor tests",
+  "tell me about west burton",
+  "check the clearance data",
+  "how did the step study go",
+  "fusion experiment please"
+ ],
+ "help": [
+  "can you explain this to a beginner",
+  "what is one shot",
+  "i don't understand this app",
+  "show me how it works",
+  "help i am confused",
+  "what is a quantum bit"
+ ],
+ "other": [
+  "send money to my account",
+  "what will it cost",
+  "tell me about the weather",
+  "book my next trip",
+  "publish my code online",
+  "order more shots"
+ ]
+}

@@ -1,0 +1,56 @@
+# Compare a two-bit E4 streamer against the shared four-bit phase register.
+# The long stream starts 160 events earlier. The two pairs finish together.
+fn turn(w: i64, eighths: i64):
+    let word = raw14(z5(eighths&7))
+    assert(valid14(word))
+    let angle = unv14(word)
+    if angle == 4:
+        print("z",w)
+    else:
+        if angle > 4:
+            angle -= 8
+        if angle != 0:
+            print("rz",w,f64(angle)*0.7853981633974483)
+fn frameid(r: i64) -> i64:
+    return (3*(r>>1)+2*(r&1))&7
+fn main(n: i64, swap: i64):
+    assert(n==0 or n==21 or n==120 or n==141)
+    assert(swap==0 or swap==1)
+    let a = 1+2*swap
+    let b = 3-2*swap
+    let c = 5+swap
+    let d = 6-swap
+    print("qubits 9")
+    print("h 5")
+    print("h 6")
+    print("x 8")
+    print("barrier")
+    let large = 0
+    let small = 0
+    for i in range(160):
+        large = (large+1)&15
+        if (large&3)==0:
+            turn(c,6)
+            print("barrier")
+    print("h 1")
+    print("h 3")
+    print("barrier")
+    for i in range(n):
+        small = (small+1)&15
+        large = (large+1)&15
+        if (small&3)==0:
+            turn(a,6)
+            turn(c,6)
+            print("barrier")
+    assert(large==small)
+    turn(a,frameid(small&3))
+    turn(c,frameid(large&3))
+    turn(b,frameid(small))
+    turn(d,frameid(large))
+    print("barrier")
+    print("h 1")
+    print("h 3")
+    print("h 5")
+    print("h 6")
+    print("probs")
+
