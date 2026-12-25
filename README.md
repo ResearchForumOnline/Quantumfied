@@ -4,6 +4,8 @@ An offline quantum simulation lab by Shafaet Brady Hussain, built with [ZMath Co
 
 **[Download the app](https://github.com/ResearchForumOnline/Quantumfied/raw/refs/heads/main/Quantumfied.html)** or [download a ZIP with source](https://github.com/ResearchForumOnline/Quantumfied/archive/refs/heads/main.zip). Open Quantumfied.html in a modern browser with WebAssembly enabled. On Windows, macOS and Linux the same page runs locally.
 
+[Quantumfied Chat v2 · Kaggle preview](chat/) includes a 3.43 MB GGUF model, native ZMath V14 weights and a strict offline lesson lookup.
+
 ## First experiment
 
 1. Open **Auto check** and choose **Run V14 batch**. The ideal simulation should report 4,096 correct cases with 1,024 per label.

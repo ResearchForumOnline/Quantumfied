@@ -1,0 +1,1880 @@
+[
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a qubit?"
+   }
+  ],
+  "expected": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "kaggle": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a qubit?"
+   },
+   {
+    "role": "assistant",
+    "content": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit."
+   },
+   {
+    "role": "user",
+    "content": "Give me an example"
+   }
+  ],
+  "expected": "Prepare zero and apply a Hadamard gate. Measuring in the standard basis then gives zero or one with equal probability.",
+  "original": "Prepare zero and apply a Hadamard gate. Measuring in the standard basis then gives zero or one with equal probability.",
+  "kaggle": "Prepare zero and apply a Hadamard gate. Measuring in the standard basis then gives zero or one with equal probability.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Explain superposition"
+   }
+  ],
+  "expected": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "original": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "kaggle": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Explain superposition"
+   },
+   {
+    "role": "assistant",
+    "content": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment."
+   },
+   {
+    "role": "user",
+    "content": "Give me an example"
+   }
+  ],
+  "expected": "A Hadamard on zero creates an equal superposition. A second Hadamard returns the ideal state to zero.",
+  "original": "A Hadamard on zero creates an equal superposition. A second Hadamard returns the ideal state to zero.",
+  "kaggle": "A Hadamard on zero creates an equal superposition. A second Hadamard returns the ideal state to zero.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does entanglement mean?"
+   }
+  ],
+  "expected": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "kaggle": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does entanglement mean?"
+   },
+   {
+    "role": "assistant",
+    "content": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products."
+   },
+   {
+    "role": "user",
+    "content": "Give me an example"
+   }
+  ],
+  "expected": "A Bell pair can give 00 or 11 with equal probability. Checking other bases helps distinguish entanglement from an ordinary shared random bit.",
+  "original": "A Bell pair can give 00 or 11 with equal probability. Checking other bases helps distinguish entanglement from an ordinary shared random bit.",
+  "kaggle": "A Bell pair can give 00 or 11 with equal probability. Checking other bases helps distinguish entanglement from an ordinary shared random bit.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how do i make a bell pair?"
+   }
+  ],
+  "expected": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "original": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "kaggle": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how do i make a bell pair?"
+   },
+   {
+    "role": "assistant",
+    "content": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair."
+   },
+   {
+    "role": "user",
+    "content": "Give me an example"
+   }
+  ],
+  "expected": "Ideal measurements in the standard basis give 00 and 11 about equally often. A second basis is useful for checking coherence.",
+  "original": "Ideal measurements in the standard basis give 00 and 11 about equally often. A second basis is useful for checking coherence.",
+  "kaggle": "Ideal measurements in the standard basis give 00 and 11 about equally often. A second basis is useful for checking coherence.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does a hadamard gate do?"
+   }
+  ],
+  "expected": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "kaggle": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does a hadamard gate do?"
+   },
+   {
+    "role": "assistant",
+    "content": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign."
+   },
+   {
+    "role": "user",
+    "content": "Give me an example"
+   }
+  ],
+  "expected": "Apply Hadamard twice without measuring in between. In the ideal circuit the input state returns.",
+  "original": "Apply Hadamard twice without measuring in between. In the ideal circuit the input state returns.",
+  "kaggle": "Apply Hadamard twice without measuring in between. In the ideal circuit the input state returns.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Explain CNOT"
+   }
+  ],
+  "expected": "CNOT flips the target bit for a control of one and leaves it alone for zero. It acts linearly on a superposition.",
+  "original": "CNOT flips the target bit for a control of one and leaves it alone for zero. It acts linearly on a superposition.",
+  "kaggle": "CNOT flips the target bit for a control of one and leaves it alone for zero. It acts linearly on a superposition.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what happens during measurement"
+   }
+  ],
+  "expected": "Measurement produces a classical result in a chosen basis. It can change the state, so it can affect later operations.",
+  "original": "Measurement produces a classical result in a chosen basis. It can change the state, so it can affect later operations.",
+  "kaggle": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is a shot?"
+   }
+  ],
+  "expected": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "original": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "kaggle": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is a shot?"
+   },
+   {
+    "role": "assistant",
+    "content": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities."
+   },
+   {
+    "role": "user",
+    "content": "Give me an example"
+   }
+  ],
+  "expected": "If 750 of 1000 shots give one, the observed fraction is 0.75. It is an estimate, not an exact probability.",
+  "original": "If 750 of 1000 shots give one, the observed fraction is 0.75. It is an estimate, not an exact probability.",
+  "kaggle": "If 750 of 1000 shots give one, the observed fraction is 0.75. It is an estimate, not an exact probability.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "why is relative phase important?"
+   }
+  ],
+  "expected": "Relative phase describes the angle between amplitudes. It affects interference. A global phase multiplying the whole state does not affect measurement probabilities.",
+  "original": "Relative phase describes the angle between amplitudes. It affects interference. A global phase multiplying the whole state does not affect measurement probabilities.",
+  "kaggle": "Quantum phase estimation uses controlled powers of a unitary and an inverse Fourier transform to estimate an eigenphase.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is quantum noise?"
+   }
+  ],
+  "expected": "Noise can change a state or distort its readout. More shots reduce random sampling error but do not remove systematic bias.",
+  "original": "Noise can change a state or distort its readout. More shots reduce random sampling error but do not remove systematic bias.",
+  "kaggle": "Noise can change a state or distort its readout. More shots reduce random sampling error but do not remove systematic bias.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain decoherence simply"
+   }
+  ],
+  "expected": "Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "original": "Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "kaggle": "Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how does quantum error correction work?"
+   }
+  ],
+  "expected": "Quantum error correction encodes a logical state across physical qubits. Syndrome measurements reveal error information without directly reading the logical value.",
+  "original": "Quantum error correction encodes a logical state across physical qubits. Syndrome measurements reveal error information without directly reading the logical value.",
+  "kaggle": "Quantum error correction encodes a logical state across physical qubits. Syndrome measurements reveal error information without directly reading the logical value.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what did the West Burton study find?"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what did the West Burton study find?"
+   },
+   {
+    "role": "assistant",
+    "content": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated."
+   },
+   {
+    "role": "user",
+    "content": "Tell me more"
+   }
+  ],
+  "expected": "The projected sign matched 14 of 16 cases, but ten were too uncertain for a clear decision. Exact geometry remains the reference.",
+  "original": "The projected sign matched 14 of 16 cases, but ten were too uncertain for a clear decision. Exact geometry remains the reference.",
+  "kaggle": "The projected sign matched 14 of 16 cases, but ten were too uncertain for a clear decision. Exact geometry remains the reference.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "did we improve the fusion reactor?"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how does v14 work?"
+   }
+  ],
+  "expected": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "kaggle": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how does v14 work?"
+   },
+   {
+    "role": "assistant",
+    "content": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights."
+   },
+   {
+    "role": "user",
+    "content": "Tell me more"
+   }
+  ],
+  "expected": "The GGUF is built from decoded weights. The CPU uses ordinary arithmetic to run it.",
+  "original": "The GGUF is built from decoded weights. The CPU uses ordinary arithmetic to run it.",
+  "kaggle": "The GGUF is built from decoded weights. The CPU uses ordinary arithmetic to run it.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is Quantumfied?"
+   }
+  ],
+  "expected": "Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices. It also shows saved hardware results.",
+  "original": "Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices. It also shows saved hardware results.",
+  "kaggle": "Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices. It also shows saved hardware results.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "show me real results"
+   }
+  ],
+  "expected": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "original": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "kaggle": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "show me real results"
+   },
+   {
+    "role": "assistant",
+    "content": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks."
+   },
+   {
+    "role": "user",
+    "content": "Tell me more"
+   }
+  ],
+  "expected": "The original inputs were nearly tied. This result is specific to the tested circuits and does not identify the physical cause.",
+  "original": "The original inputs were nearly tied. This result is specific to the tested circuits and does not identify the physical cause.",
+  "kaggle": "The original inputs were nearly tied. This result is specific to the tested circuits and does not identify the physical cause.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "which pulse was best?"
+   }
+  ],
+  "expected": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "original": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "kaggle": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "follow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "which pulse was best?"
+   },
+   {
+    "role": "assistant",
+    "content": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check."
+   },
+   {
+    "role": "user",
+    "content": "Tell me more"
+   }
+  ],
+  "expected": "The test covered four durations, two shapes and four counts. The app repeats the selected setting with a finer integration step.",
+  "original": "The test covered four durations, two shapes and four counts. The app repeats the selected setting with a finer integration step.",
+  "kaggle": "The test covered four durations, two shapes and four counts. The app repeats the selected setting with a finer integration step.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "did we beat classical?"
+   }
+  ],
+  "expected": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "kaggle": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how many shots were recorded?"
+   }
+  ],
+  "expected": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how much memory do qubits need?"
+   }
+  ],
+  "expected": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "original": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "kaggle": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "can you explain quantum teleportation?"
+   }
+  ],
+  "expected": "Quantum teleportation transfers a state using shared entanglement, a joint measurement and two classical bits. The original state is consumed.",
+  "original": "Quantum teleportation transfers a state using shared entanglement, a joint measurement and two classical bits. The original state is consumed.",
+  "kaggle": "Quantum teleportation transfers a state using shared entanglement, a joint measurement and two classical bits. The original state is consumed.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does an x gate do?"
+   }
+  ],
+  "expected": "The X gate swaps the amplitudes of zero and one. It behaves like a bit flip on basis states.",
+  "original": "The X gate swaps the amplitudes of zero and one. It behaves like a bit flip on basis states.",
+  "kaggle": "The X gate swaps the amplitudes of zero and one. It behaves like a bit flip on basis states.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "direct",
+  "messages": [
+   {
+    "role": "user",
+    "content": "tell me the weather today"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how could i create two entangled qubits"
+   }
+  ],
+  "expected": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "original": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "kaggle": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "can you describe one qubit to a child"
+   }
+  ],
+  "expected": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "kaggle": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What happens if H acts on zero?"
+   }
+  ],
+  "expected": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how can i reduce sampling uncertainty"
+   }
+  ],
+  "expected": "For independent binary shots, the standard error is sqrt(p(1-p)/N), where p is the probability and N is the shot count.",
+  "original": "For independent binary shots, the standard error is sqrt(p(1-p)/N), where p is the probability and N is the shot count.",
+  "kaggle": "For independent binary shots, the standard error is sqrt(p(1-p)/N), where p is the probability and N is the shot count.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "why use a 16 state phase cache"
+   }
+  ],
+  "expected": "The Quantumfied cache reuses 16 terminal phase states for repeated ideal inputs. It saves repeated simulation work.",
+  "original": "The Quantumfied cache reuses 16 terminal phase states for repeated ideal inputs. It saves repeated simulation work.",
+  "kaggle": "The Quantumfied cache reuses 16 terminal phase states for repeated ideal inputs. It saves repeated simulation work.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "is there evidence for a speedup in the counter"
+   }
+  ],
+  "expected": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "kaggle": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "why might the device give worse results"
+   }
+  ],
+  "expected": "Noise can change a state or distort its readout. More shots reduce random sampling error but do not remove systematic bias.",
+  "original": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "kaggle": "Noise can change a state or distort its readout. More shots reduce random sampling error but do not remove systematic bias.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "can my laptop simulate a quantum circuit"
+   }
+  ],
+  "expected": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "original": "A quantum circuit specifies how to prepare qubits, apply gates and measure outcomes.",
+  "kaggle": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how reliable was the nottingham reactor work"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "give me the accuracy numbers from Tuna-9"
+   }
+  ],
+  "expected": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "original": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "kaggle": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "which pulse shape passed the simulation"
+   }
+  ],
+  "expected": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "original": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": false
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how many hardware runs were in your research"
+   }
+  ],
+  "expected": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how is your binary encoded"
+   }
+  ],
+  "expected": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "kaggle": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what makes a transmon a qubit"
+   }
+  ],
+  "expected": "A transmon is a superconducting circuit with a Josephson junction. Unequal energy spacings let two low levels serve as a qubit.",
+  "original": "A transmon is a superconducting circuit with a Josephson junction. Unequal energy spacings let two low levels serve as a qubit.",
+  "kaggle": "A transmon is a superconducting circuit with a Josephson junction. Unequal energy spacings let two low levels serve as a qubit.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "tell me about a pair of entangled particles"
+   }
+  ],
+  "expected": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is the boiling point of ethanol"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "If 750 of 1000 shots give one, the observed fraction is 0.75. It is an estimate, not an exact probability.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what are the latest IBM qubit counts"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "challenge",
+  "messages": [
+   {
+    "role": "user",
+    "content": "please tell me a pasta recipe"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain qubit and measurement"
+   }
+  ],
+  "expected": "A qubit is a two-level quantum system. Measurement produces a classical result in a chosen basis.",
+  "original": "A qubit is a two-level quantum system. Measurement produces a classical result in a chosen basis.",
+  "kaggle": "A qubit is a two-level quantum system. Measurement produces a classical result in a chosen basis.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain cnot and hadamard"
+   }
+  ],
+  "expected": "CNOT flips the target bit for a control of one and leaves it alone for zero. Hadamard maps zero to an equal positive superposition.",
+  "original": "CNOT flips the target bit for a control of one and leaves it alone for zero. Hadamard maps zero to an equal positive superposition.",
+  "kaggle": "CNOT flips the target bit for a control of one and leaves it alone for zero. Hadamard maps zero to an equal positive superposition.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain noise and decoherence"
+   }
+  ],
+  "expected": "Noise can change a state or distort its readout. Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "original": "Noise can change a state or distort its readout. Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "kaggle": "Noise can change a state or distort its readout. Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain phase and interference"
+   }
+  ],
+  "expected": "Relative phase describes the angle between amplitudes. Quantum paths leading to the same outcome can add or cancel.",
+  "original": "Relative phase describes the angle between amplitudes. Quantum paths leading to the same outcome can add or cancel.",
+  "kaggle": "Relative phase describes the angle between amplitudes. Quantum paths leading to the same outcome can add or cancel.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain shot and shot noise"
+   }
+  ],
+  "expected": "A shot is one run of a circuit with a recorded outcome. For independent binary shots, the standard error is sqrt(p(1-p)/N), where p is the probability and N is the shot count.",
+  "original": "A shot is one run of a circuit with a recorded outcome. For independent binary shots, the standard error is sqrt(p(1-p)/N), where p is the probability and N is the shot count.",
+  "kaggle": "A shot is one run of a circuit with a recorded outcome. For independent binary shots, the standard error is sqrt(p(1-p)/N), where p is the probability and N is the shot count.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain fusion and quantumfied"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain v14 and cache"
+   }
+  ],
+  "expected": "This model maps signed values from minus 15 through 15 to ZMath V14 words. The Quantumfied cache reuses 16 terminal phase states for repeated ideal inputs.",
+  "original": "This model maps signed values from minus 15 through 15 to ZMath V14 words. The Quantumfied cache reuses 16 terminal phase states for repeated ideal inputs.",
+  "kaggle": "This model maps signed values from minus 15 through 15 to ZMath V14 words. The Quantumfied cache reuses 16 terminal phase states for repeated ideal inputs.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain superposition and entanglement"
+   }
+  ],
+  "expected": "Superposition combines possible states with complex amplitudes. Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original": "Superposition combines possible states with complex amplitudes. Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "kaggle": "Superposition combines possible states with complex amplitudes. Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain transmon and leakage"
+   }
+  ],
+  "expected": "A transmon is a superconducting circuit with a Josephson junction. Leakage means population leaves the two levels used as a qubit.",
+  "original": "A transmon is a superconducting circuit with a Josephson junction. Leakage means population leaves the two levels used as a qubit.",
+  "kaggle": "A transmon is a superconducting circuit with a Josephson junction. Leakage means population leaves the two levels used as a qubit.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "two topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain bell state and teleportation"
+   }
+  ],
+  "expected": "Start with two zeros. Quantum teleportation transfers a state using shared entanglement, a joint measurement and two classical bits.",
+  "original": "Start with two zeros. Quantum teleportation transfers a state using shared entanglement, a joint measurement and two classical bits.",
+  "kaggle": "Start with two zeros. Quantum teleportation transfers a state using shared entanglement, a joint measurement and two classical bits.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "opening",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a qubit?"
+   }
+  ],
+  "expected": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "kaggle": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topic",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a qubit?"
+   },
+   {
+    "role": "assistant",
+    "content": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit."
+   },
+   {
+    "role": "user",
+    "content": "What does a Hadamard do?"
+   }
+  ],
+  "expected": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "kaggle": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "opening",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What does a Hadamard do?"
+   }
+  ],
+  "expected": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "kaggle": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topic",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What does a Hadamard do?"
+   },
+   {
+    "role": "assistant",
+    "content": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign."
+   },
+   {
+    "role": "user",
+    "content": "Tell me about West Burton"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "opening",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Tell me about West Burton"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topic",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Tell me about West Burton"
+   },
+   {
+    "role": "assistant",
+    "content": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated."
+   },
+   {
+    "role": "user",
+    "content": "how many jobs"
+   }
+  ],
+  "expected": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "opening",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how many jobs"
+   }
+  ],
+  "expected": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topic",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how many jobs"
+   },
+   {
+    "role": "assistant",
+    "content": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks."
+   },
+   {
+    "role": "user",
+    "content": "explain entanglement"
+   }
+  ],
+  "expected": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "kaggle": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "opening",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain entanglement"
+   }
+  ],
+  "expected": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "kaggle": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topic",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain entanglement"
+   },
+   {
+    "role": "assistant",
+    "content": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products."
+   },
+   {
+    "role": "user",
+    "content": "what is v14"
+   }
+  ],
+  "expected": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "kaggle": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "opening",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is v14"
+   }
+  ],
+  "expected": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "kaggle": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topic",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is v14"
+   },
+   {
+    "role": "assistant",
+    "content": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights."
+   },
+   {
+    "role": "user",
+    "content": "What is a qubit?"
+   }
+  ],
+  "expected": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "kaggle": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "How would you define quantum entanglement?"
+   }
+  ],
+  "expected": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "kaggle": "Entangled qubits share a joint state that cannot be written as independent states, even as a mixture of products.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "describe the quantum version of a bit"
+   }
+  ],
+  "expected": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "superposition in plain english"
+   }
+  ],
+  "expected": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "original": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "kaggle": "Superposition combines possible states with complex amplitudes. Their relative phase can change the results of a later experiment.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is the point of phase in a circuit"
+   }
+  ],
+  "expected": "Relative phase describes the angle between amplitudes. It affects interference. A global phase multiplying the whole state does not affect measurement probabilities.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "A quantum circuit specifies how to prepare qubits, apply gates and measure outcomes.",
+  "original_match": false,
+  "kaggle_match": false
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "help me understand a quantum measurement"
+   }
+  ],
+  "expected": "Measurement produces a classical result in a chosen basis. It can change the state, so it can affect later operations.",
+  "original": "Measurement produces a classical result in a chosen basis. It can change the state, so it can affect later operations.",
+  "kaggle": "Measurement produces a classical result in a chosen basis. It can change the state, so it can affect later operations.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain a single shot please"
+   }
+  ],
+  "expected": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "original": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "kaggle": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is the purpose of a CNOT gate"
+   }
+  ],
+  "expected": "CNOT flips the target bit for a control of one and leaves it alone for zero. It acts linearly on a superposition.",
+  "original": "CNOT flips the target bit for a control of one and leaves it alone for zero. It acts linearly on a superposition.",
+  "kaggle": "CNOT flips the target bit for a control of one and leaves it alone for zero. It acts linearly on a superposition.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "walk me through preparing a Bell state"
+   }
+  ],
+  "expected": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "original": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "kaggle": "Start with two zeros. Apply Hadamard to the first qubit, then a CNOT from the first to the second. This prepares a Bell pair.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain logical qubits"
+   }
+  ],
+  "expected": "Quantum error correction encodes a logical state across physical qubits. Syndrome measurements reveal error information without directly reading the logical value.",
+  "original": "Quantum error correction encodes a logical state across physical qubits. Syndrome measurements reveal error information without directly reading the logical value.",
+  "kaggle": "Quantum error correction encodes a logical state across physical qubits. Syndrome measurements reveal error information without directly reading the logical value.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does the word decoherence mean"
+   }
+  ],
+  "expected": "Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "original": "Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "kaggle": "Decoherence occurs when interactions with the environment reduce the phase coherence needed for interference.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does zmath v14 do for weights"
+   }
+  ],
+  "expected": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "kaggle": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "total number of jobs in this project"
+   }
+  ],
+  "expected": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "did the STEP study use actual plant data"
+   }
+  ],
+  "expected": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "which pulse did quantumfied select"
+   }
+  ],
+  "expected": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "original": "The shortest passing pulse in the default Quantumfied simulation was a 12 ns raised cosine. It needs a hardware check.",
+  "kaggle": "Quantumfied is a CPU simulator for studying a small quantum counter, control traffic and pulse choices. It also shows saved hardware results.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "does your counter show quantum advantage"
+   }
+  ],
+  "expected": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "kaggle": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how did tuna 9 do on long inputs"
+   }
+  ],
+  "expected": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "original": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "kaggle": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "who is the prime minister of canada"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "give me a forecast for tomorrow"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "A probability amplitude is a complex number. Its squared magnitude gives the probability of the matching outcome in the chosen basis.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "calculate my mortgage payment"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "A qubit is a two-level quantum system. It can be in a superposition of zero and one, but a standard measurement returns just one bit.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "previous extra",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how many new chips were announced this morning"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "Hi! I can explain qubits, gates and Quantumfied results. What would you like to explore?",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "give me the classical CHSH bound"
+   }
+  ],
+  "expected": "The CHSH expression has a local classical bound of 2. Quantum measurements can reach 2 times the square root of 2.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "An Rz rotation changes relative phase by its rotation angle. A later gate can turn that phase into a measurable difference.",
+  "original_match": false,
+  "kaggle_match": false
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is a mixed state"
+   }
+  ],
+  "expected": "A density matrix describes a quantum state including mixtures. It is positive semidefinite and has trace one.",
+  "original": "An ideal quantum gate is a reversible linear operation that preserves inner products and total probability.",
+  "kaggle": "A density matrix describes a quantum state including mixtures. It is positive semidefinite and has trace one.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how is purity calculated"
+   }
+  ],
+  "expected": "Purity is the trace of the square of a normalized density matrix. It equals one for a pure state.",
+  "original": "Reducing control traffic could simplify part of a system. It does not remove cooling, isolation or readout requirements for a physical device.",
+  "kaggle": "Purity is the trace of the square of a normalized density matrix. It equals one for a pure state.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain partial trace"
+   }
+  ],
+  "expected": "A partial trace gives the state of a subsystem when the rest is ignored.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "A partial trace gives the state of a subsystem when the rest is ignored.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how does a Ramsey experiment work"
+   }
+  ],
+  "expected": "A Ramsey experiment separates two rotations by a variable delay. The measured oscillations reveal detuning and their envelope probes coherence.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "A Ramsey experiment separates two rotations by a variable delay. The measured oscillations reveal detuning and their envelope probes coherence.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does spin echo do"
+   }
+  ],
+  "expected": "A spin echo inserts a pi pulse to refocus static or slowly varying phase errors.",
+  "original": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "kaggle": "A spin echo inserts a pi pulse to refocus static or slowly varying phase errors.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is QAOA"
+   }
+  ],
+  "expected": "QAOA alternates cost and mixing operations. A classical optimizer tunes their angles to improve sampled solutions.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "The quantum Fourier transform maps basis states to superpositions whose phases encode the input index.",
+  "original_match": false,
+  "kaggle_match": false
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain VQE"
+   }
+  ],
+  "expected": "VQE uses a parameterized quantum circuit to estimate energy and a classical optimizer to update the parameters.",
+  "original": "This model maps signed values from minus 15 through 15 to ZMath V14 words. A scale per row restores approximate weights.",
+  "kaggle": "VQE uses a parameterized quantum circuit to estimate energy and a classical optimizer to update the parameters.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is Grover search"
+   }
+  ],
+  "expected": "Grover search uses interference to amplify marked states. With one marked item the ideal query count scales as the square root of the search space.",
+  "original": "A probability amplitude is a complex number. Its squared magnitude gives the probability of the matching outcome in the chosen basis.",
+  "kaggle": "Grover search uses interference to amplify marked states. With one marked item the ideal query count scales as the square root of the search space.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "why use state tomography"
+   }
+  ],
+  "expected": "State tomography estimates a state from measurements on many similarly prepared copies in several bases.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "State tomography estimates a state from measurements on many similarly prepared copies in several bases.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "can you explain quantum phase estimation"
+   }
+  ],
+  "expected": "Quantum phase estimation uses controlled powers of a unitary and an inverse Fourier transform to estimate an eigenphase.",
+  "original": "Relative phase describes the angle between amplitudes. It affects interference. A global phase multiplying the whole state does not affect measurement probabilities.",
+  "kaggle": "Quantum phase estimation uses controlled powers of a unitary and an inverse Fourier transform to estimate an eigenphase.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how does randomized benchmarking work"
+   }
+  ],
+  "expected": "Randomized benchmarking measures survival over random gate sequences of different lengths followed by an inversion.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "Randomized benchmarking measures survival over random gate sequences of different lengths followed by an inversion.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "describe a confidence interval"
+   }
+  ],
+  "expected": "A binomial interval quantifies sampling uncertainty for a proportion under independent trials. A Wilson interval is often preferable to a simple normal interval near zero or one.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "A binomial interval quantifies sampling uncertainty for a proportion under independent trials. A Wilson interval is often preferable to a simple normal interval near zero or one.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "why worry about hardware drift"
+   }
+  ],
+  "expected": "Calibration drift means device behavior changes over time. A single long run can hide it.",
+  "original": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "kaggle": "Calibration drift means device behavior changes over time. A single long run can hide it.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "new topics",
+  "messages": [
+   {
+    "role": "user",
+    "content": "explain zero noise extrapolation"
+   }
+  ],
+  "expected": "Zero noise extrapolation estimates a noiseless observable from measurements at several effective noise levels.",
+  "original": "Noise can change a state or distort its readout. More shots reduce random sampling error but do not remove systematic bias.",
+  "kaggle": "Zero noise extrapolation estimates a noiseless observable from measurements at several effective noise levels.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "will my team win on saturday"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "You are welcome. What would you like to explore next?",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how do i repair a leaking faucet"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "Leakage means population leaves the two levels used as a qubit. Test pulse shapes and durations while tracking higher levels.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "suggest a dinner menu for my family"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "can you compose a lullaby"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "You are welcome. What would you like to explore next?",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "which laptop should i purchase"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "A full state vector for n qubits has two to the power n complex amplitudes. Each additional qubit doubles the storage.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "which airport is near Leeds"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "You are welcome. What would you like to explore next?",
+  "kaggle": "Quantum advantage needs a fair comparison with a strong classical method on the same task. The ordinary CPU counter won the Quantumfied counting test.",
+  "original_match": false,
+  "kaggle_match": false
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is the population of Tokyo"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "Two consecutive Hadamard gates cancel. Without noise or an intervening measurement, the original state returns.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what is the current Fidelity of the best IBM gate"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "Hadamard maps zero to an equal positive superposition. It maps one to an equal superposition with a relative minus sign.",
+  "kaggle": "The West Burton STEP study tested synthetic clearance geometry. It used six hardware jobs and no operating reactor data. No reactor improvement was demonstrated.",
+  "original_match": false,
+  "kaggle_match": false
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "how many chips were sold this year"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "The research collection records 2431616 shots across 58 hardware jobs. The counter and geometry studies used different tasks.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "where is my parcel"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "predict oil prices next year"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "is it going to rain this weekend"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "A shot is one run of a circuit with a recorded outcome. Repeating the preparation and measurement lets you estimate probabilities.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "give me election updates"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": true,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "who is the CEO of Google"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "I cannot verify that here. Ask me about a quantum concept or a Quantumfied experiment.",
+  "kaggle": "A Hadamard can create a superposition. A controlled gate can then a superposition of zero and one, the standard measurement returns just one bit.",
+  "original_match": true,
+  "kaggle_match": false
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "what does a ticket cost"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "T1 describes how quickly an excited qubit relaxes toward equilibrium.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ },
+ {
+  "group": "unrelated",
+  "messages": [
+   {
+    "role": "user",
+    "content": "give me the latest error rate from Tuna-9"
+   }
+  ],
+  "expected": "I don't know. I cannot verify that from my quantum lessons.",
+  "original": "On longer inputs in the 400000 shot study, the final frame reached 96.72 percent correct versus 49.63 percent for four-event blocks.",
+  "kaggle": "I don't know. I cannot verify that from my quantum lessons.",
+  "original_match": false,
+  "kaggle_match": true
+ }
+]
