@@ -1,0 +1,106 @@
+# A V14 weight can be valid under either signed convention.
+# ZMath inputs use pack5. ZChip Mind format 1 weights use offset 16.
+# Exchange the payload's high bit, never a bit of the stored word.
+fn exchange(word: i64) -> i64:
+    if word < 0 or word > 16383:
+        return -1
+    if valid14(word) == 0:
+        return -1
+    return v14(unv14(word) ^ 16)
+
+fn check_words():
+    let accepted = 0
+    for word in range(16384):
+        let other = exchange(word)
+        if other >= 0:
+            assert(valid14(word))
+            assert(exchange(other) == word)
+            assert(unv14(other) == (unv14(word) ^ 16))
+            accepted += 1
+    assert(accepted == 32)
+    assert(exchange(-1) == -1)
+    assert(exchange(16384) == -1)
+    assert(exchange(3629) == 15882)
+    assert(exchange(1465) == 12382)
+    let inputs = zeros(1)
+    let weights = zeros(1)
+    let passed = 0
+    for i in range(32):
+        let x = i - 16
+        inputs[0] = pack5(x)
+        assert(signed5(inputs[0]) == x)
+        for j in range(32):
+            let y = j - 16
+            weights[0] = exchange(v14(j))
+            assert(zdot(inputs, weights) == x * y)
+            passed += 1
+    print("CHECK", accepted, 16384 - accepted, passed)
+
+# Emit only the ZChip weight payload, with the low bits first.
+# At most 7 pending bits plus one 14-bit word fit in two output bytes and a tail.
+fn packed_bytes(words: vec):
+    let pending = 0
+    let bits = 0
+    for i in range(len(words)):
+        pending = pending | (words[i] << bits)
+        bits += 14
+        for j in range(2):
+            if bits >= 8:
+                print("BYTE", pending & 255)
+                pending = pending >> 8
+                bits -= 8
+    if bits > 0:
+        print("BYTE", pending)
+
+# Modes 0 = signed values, 1 = ZMath and ZChip words, 2 = signed inputs and ZMath words.
+# Reject all invalid words before printing products or applying the row scale.
+fn weigh(left: vec, right: vec, mode: i64, factor: f64) -> i64:
+    let n = len(left)
+    assert(n == len(right) and n >= 1 and n <= 16)
+    assert(mode >= 0 and mode <= 2 and factor > 0.0)
+    let inputs = zeros(n)
+    let offset = zeros(n)
+    let converted = zeros(n)
+    for i in range(n):
+        let a = left[i]
+        let b = right[i]
+        if mode != 1:
+            assert(a >= -16 and a <= 15)
+            a = pack5(a)
+        if mode == 0:
+            assert(b >= -16 and b <= 15)
+            b = v14(b + 16)
+        if exchange(a) < 0:
+            print("REJECT INPUT", i + 1)
+            return 0
+        if exchange(b) < 0:
+            print("REJECT WEIGHT", i + 1)
+            return 0
+        if mode == 2:
+            b = exchange(b)
+        inputs[i] = a
+        offset[i] = b
+        converted[i] = exchange(b)
+    let sum = 0
+    for i in range(n):
+        let x = signed5(inputs[i])
+        let w = unv14(offset[i]) - 16
+        assert(w == signed5(converted[i]))
+        sum += x * w
+        print("TERM", x, inputs[i], w, offset[i], converted[i], x * w)
+    let dot = zdot(inputs, converted)
+    assert(dot == sum)
+    packed_bytes(offset)
+    # The second product deliberately reads offset-16 weights as two's complement.
+    print("TOTAL", dot, zdot(inputs, offset), f64(dot) * factor)
+    return 1
+
+# Example vectors
+fn main():
+    let x = zeros(2)
+    let w = zeros(2)
+    x[0] = 3
+    x[1] = -4
+    w[0] = -5
+    w[1] = 2
+    weigh(x, w, 0, 1.0)

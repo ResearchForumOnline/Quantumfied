@@ -1,0 +1,115 @@
+<style>
+#weights .grid{grid-template-columns:minmax(290px,1fr) minmax(0,2fr)}
+#weights .grid>*{min-width:0}
+#weights .panel{align-self:start}
+#weights .labels{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+#weights textarea{min-height:88px}
+#weights .presets,#weights .weight-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#weights .presets button{flex:1 auto}
+#weights .sub{color:#4e656a}
+#weights .readout{background:#0d343b;color:white;border:0;padding:18px 22px}
+#weights .score{display:grid;grid-template-columns:1fr 1.75fr 1fr;gap:12px;margin:12px 0}
+#weights .score>div{min-width:0}
+#weights .score span{font-size:13px;color:#c7e5e1}
+#weights .score strong{display:block;font:600 clamp(19px,2.2vw,28px)/1.35 Consolas,monospace;color:#9ff0d3;overflow-wrap:anywhere}
+#weights .score .skipped{color:#ffc995}
+#weights .readout p{margin:0;color:#dbefef;font-size:14px}
+#weights table{white-space:nowrap;font:14px/1.4 Consolas,monospace;margin:8px 0}
+#weights tbody th{color:#213d42;font-size:13px}
+#weights tbody tr:last-child th{border-bottom:0}
+#weights td:nth-child(5){color:#754718;background:#fff8ef}
+#weights td:nth-child(6){color:#145d53;background:#edf9f6}
+#weights .scroll:focus-visible{outline:2px solid #087367}
+#weights code{display:block;background:#f1f5f4;border-radius:6px;padding:10px;overflow-wrap:anywhere;user-select:all}
+#weights summary{margin:12px 0}
+#weights pre{margin:9px 0;line-height:1.6}
+#weights .weight-bits{padding:1px 0 12px}
+#weights .check{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#weights .check p{margin:0;flex:1 1 240px}
+#weights input[type=file]{font-size:13px}
+#weights .problem{color:#8a380e;margin:10px 0}
+#weights .problem:empty{margin:0}
+@media(max-width:900px){#weights .grid{grid-template-columns:1fr}#weights textarea{min-height:70px}}
+@media(max-width:530px){#weights .score{grid-template-columns:1fr 1fr}#weights .score>div:nth-child(2){grid-column:1/-1;grid-row:2}#weights .readout{padding:16px}#weights th:first-child{display:none}#weights th{font-size:10px;letter-spacing:0}#weights td,#weights th{padding:8px 2px}#weights table{font-size:12px}}
+</style>
+<section id="weights" hidden aria-labelledby="weightTitle">
+<h1 id="weightTitle" tabindex="-1">Signed V14 weights</h1>
+<p class="intro">A valid word can have two meanings. Follow a weighted sum from ZChip to ZMath and see how the result changes if you skip the conversion.</p>
+<div class="grid">
+<div class="panel">
+<h2>Choose an example</h2>
+<div class="presets">
+<button class="mini" id="weightDesktop">TalkToAi</button>
+<button class="mini" id="weightMind">ZChip Mind</button>
+<button class="mini" id="weightGuide">Guide row</button>
+</div>
+<p class="sub" id="weightOrigin"></p>
+<form id="weightForm" novalidate>
+<label for="weightMode">Input format</label>
+<select id="weightMode">
+<option value="0">Signed integers on both sides</option>
+<option value="1">ZMath words | ZChip words</option>
+<option value="2">Signed integers | ZMath words</option>
+</select>
+<label for="weightLine">Inputs | weights</label>
+<textarea id="weightLine" rows="3" maxlength="640" spellcheck="false" aria-describedby="weightHint"></textarea>
+<p id="weightHint" class="sub"></p>
+<label for="weightScale">Row scale</label>
+<input type="number" id="weightScale" min="0.000001" max="1000000" step="any" required>
+<button class="primary" type="submit">Calculate with ZMath</button>
+</form>
+<div id="weightProblem" class="problem" role="alert"></div>
+<details class="sp">
+<summary>Load tagged V14 words</summary>
+<p>Open a JSON file saved by this lab. Both vectors must declare their signed convention. The calculation runs again on this device.</p>
+<label for="weightFile">Quantumfied JSON · up to 8 KiB</label>
+<input id="weightFile" type="file" accept=".json,application/json">
+</details>
+</div>
+<div class="stack">
+<p class="flag" id="weightPending" role="status" hidden>Values changed. Calculate again to update the result.</p>
+<div class="stack" id="weightResults" hidden>
+<div class="panel readout" role="status" aria-atomic="true">
+<span class="tag">ZMath Code · local CPU</span>
+<div class="score">
+<div><span>Integer sum</span><strong id="weightDot"></strong></div>
+<div><span>After scaling</span><strong id="weightScaled"></strong></div>
+<div><span>Sum if skipped</span><strong class="skipped" id="weightSkipped"></strong></div>
+</div>
+<p id="weightComparison"></p>
+</div>
+<div class="panel">
+<div class="labels"><h2 id="weightTrace">Inside the sum</h2><button class="mini" id="weightRaw">Use as raw words</button></div>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="weightTrace">
+<table>
+<thead><tr><th scope="col">Term</th><th scope="col">Input</th><th scope="col">Word</th><th scope="col">Weight</th><th scope="col">ZChip</th><th scope="col">ZMath</th><th scope="col">Product</th></tr></thead>
+<tbody id="weightBody"></tbody>
+</table>
+</div>
+<p class="sub">Input words use ZMath. The ZChip and ZMath columns show two encodings of the same signed weight. Only the converted weight enters the sum.</p>
+<details class="weight-bits">
+<summary>Inspect 14-bit words and packed bytes</summary>
+<pre id="weightBits" tabindex="0" aria-label="Input, ZChip weight and converted ZMath weight in binary"></pre>
+<p class="sub">The ZChip Mind weight payload stores the least significant bits first. These hexadecimal bytes exclude the file header and row scale. A partial final byte has zero padding.</p>
+<code id="weightPacked" tabindex="0" aria-label="Packed ZChip weight bytes"></code>
+</details>
+<h3 id="weightCmdLabel">Try the integer sum in TalkToAi Code 9.8</h3>
+<code id="weightCmd" aria-labelledby="weightCmdLabel" tabindex="0"></code>
+<div class="actions weight-tools"><button id="weightEdit">Edit in Code</button><button id="weightSource">Save .zm</button><button id="weightSave">Save tagged JSON</button></div>
+</div>
+</div>
+<div class="panel">
+<div class="check">
+<button class="mini" id="weightCheck">Run V14 self-check</button>
+<p class="sub" id="weightReport" role="status">Test all 16,384 raw inputs, 1,024 signed products and both reference examples.</p>
+</div>
+<details class="sp">
+<summary>Why the convention matters</summary>
+<p>Word 3629 means 0 under <b>zmath-twos5</b> and −16 under <b>zchip-offset16</b>. The first reads the five-bit payload in two’s complement. The second subtracts 16. To change conventions, ZMath checks the word, switches bit 4 of the payload and looks up a new word.</p>
+<p>The orange value is a deliberate test. It uses ZChip weights directly in a ZMath dot product. Equal totals can occur through cancellation. Keep the convention with each vector even when the two sums agree.</p>
+<p>This exercise covers signed V14 words and one row scale. It leaves the guide and ZChip files unchanged. Fit 3 uses GGUF for its published models and is outside this conversion.</p>
+</details>
+</div>
+</div>
+</div>
+</section>

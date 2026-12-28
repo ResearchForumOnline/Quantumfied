@@ -1,6 +1,7 @@
 'use strict';
 const programs=[
  ['Quantum · four-event counter','zm',SOURCE.windows,'141 1 0 32768 42','Inputs are event count, mode (0, 1, 2), task (0 to simulate), samples and seed.'],
+ ['V14 · signed weights','zm',SOURCE.weights,'','Run locally. TOTAL shows the signed sum, the sum without conversion and the scaled result.'],
  ['Quantum · Bell pair','zq','bell\nprobs\n','','Measure the rightmost bit as q0. For samples replace probs with shots 4096.'],
  ['Quantum · phase interference','zq','qubits 2\nh 0\nh 1\ncp 0 1 3*pi/4\nrzz 0 1 -pi/4\nh 0\nh 1\nprobs\n','','Try 3*pi/4 or a different angle. Inspect the exported logical gate count.'],
  ['Quantum · angle scan','zm',SOURCE.scan,'16','Number of equally spaced intervals from 0 to 360°.'],

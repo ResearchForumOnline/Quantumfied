@@ -74,14 +74,15 @@ function init(){
  });
  $('notice').textContent=NOTICES;
  $('runtime').textContent='ZMath Code 0.1.9 preview  /  Offline CPU';$('runtime').className='ready';
- for(let b of document.querySelectorAll('nav button'))b.onclick=guard(()=>{for(let tab of document.querySelectorAll('nav button')){const visible=tab===b;tab.setAttribute('aria-current',visible);$(tab.dataset.page).hidden=!visible}({guide:()=>{},lab:simulate,chip:chipModel,find:search,drift:drift,data:evidence,code:editState,research:()=>{},help:checkConnection})[b.dataset.page]()});
+ const openWeights = initWeights();
+ for(let b of document.querySelectorAll('nav button'))b.onclick=guard(()=>{for(let tab of document.querySelectorAll('nav button')){const visible=tab===b;tab.setAttribute('aria-current',visible);$(tab.dataset.page).hidden=!visible}({guide:()=>{},lab:simulate,weights:openWeights,chip:chipModel,find:search,drift:drift,data:evidence,code:editState,research:()=>{},help:checkConnection})[b.dataset.page]()});
  for(let b of $('picks').children)b.onclick=guard(()=>{$('events').value=b.textContent;simulate()});
  for(let x of ['design','mem','fold','events','shots','seed'])$(x).onchange=guard(simulate);
  $('run').onclick=guard(simulate);$('search').onclick=guard(search);
  for(let x of ['offset','read'])$(x).oninput=guard(drift);
  $('reset').onclick=guard(()=>{$('offset').value=0;$('read').value=0;drift()});
  for(let id of ['q','zm','csv'])$('save'+id).onclick=guard(()=>{simulate();save(id)});
- simulate();initResearch();chipInit();initGuide();
+ simulate();initResearch();chipInit();initGuide(openWeights);
 }
 const go=new Go();
 WebAssembly.instantiate(Uint8Array.from(atob(BINARY),c=>c.charCodeAt(0)),go.importObject).then(({instance})=>{go.run(instance);guard(init)()}).catch(e=>{$('error').hidden=false;$('error').textContent='Could not load the offline ZMath Code binary. '+e.message});

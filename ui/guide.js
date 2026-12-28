@@ -16,7 +16,7 @@ function readLocal(text){
  }
  return cachedGuide(text)
 }
-function initGuide(){
+function initGuide(openWeights){
  let cache;
  function phase(n){
   if(!cache){
@@ -132,9 +132,16 @@ function initGuide(){
    action('Run all checks',()=>answer('auto'));jump('Help and definitions','help')
   }catch(e){show('The check could not finish.',[e.message||'Try the default settings.']);action('Reset and retry',()=>{$('defaultChip').click();answer('auto')})}
  }
- for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>answer(b.dataset.go);
+ function visitWeights(command){
+  document.querySelector('[data-page=weights]').click();
+  if(command)openWeights(command);
+  $('weightTitle').focus();
+ }
+ for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>b.dataset.go==='weights'?visitWeights():answer(b.dataset.go);
  $('localQuery').onsubmit=e=>{
   e.preventDefault();const text=$('guideText').value.trim();if(!text){answer('auto');return}
+  if(/^\/v14\s+dot\b/i.test(text)){visitWeights(text);return}
+  if(/\b(zchip|signed (?:v14|weights)|v14 dot)\b/i.test(text)){visitWeights();return}
   try{if(/\b(replay|160|181|280|301)\b/i.test(text)){answer('replay',text,'Local hardware replay shortcut');return}
    if(/\b(v14|binary|weight|weights)\b/i.test(text)&&/\b(test|check|repair|recover|errors|flips)\b/i.test(text)){answer('faults',text,'Local diagnostic shortcut');return}
    const result=readLocal(text);answer(result.score>=.65?result.choice:'other',text,'Local model · check the selected action above.')}
