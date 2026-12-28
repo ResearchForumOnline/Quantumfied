@@ -57,7 +57,7 @@ fn packed_bytes(words: vec):
 fn weigh(left: vec, right: vec, mode: i64, factor: f64) -> i64:
     let n = len(left)
     assert(n == len(right) and n >= 1 and n <= 16)
-    assert(mode >= 0 and mode <= 2 and factor > 0.0)
+    assert(mode >= 0 and mode <= 2 and factor >= 0.000001 and factor <= 1000000.0)
     let inputs = zeros(n)
     let offset = zeros(n)
     let converted = zeros(n)
@@ -90,10 +90,75 @@ fn weigh(left: vec, right: vec, mode: i64, factor: f64) -> i64:
         print("TERM", x, inputs[i], w, offset[i], converted[i], x * w)
     let dot = zdot(inputs, converted)
     assert(dot == sum)
+    # Show why two equal totals need not imply correct decoding.
+    let skipped = zdot(inputs, offset)
+    let shift = 0
+    let changed = 0
+    for i in range(n):
+        let raw = signed5(offset[i])
+        let delta = signed5(inputs[i]) * (raw - signed5(converted[i]))
+        shift += delta
+        if delta != 0:
+            changed += 1
+        print("CHANGE", raw, delta, shift)
+    assert(shift == skipped - dot)
+    print("COMPARE", shift, changed)
     packed_bytes(offset)
-    # The second product deliberately reads offset-16 weights as two's complement.
-    print("TOTAL", dot, zdot(inputs, offset), f64(dot) * factor)
+    print("TOTAL", dot, skipped, f64(dot) * factor)
     return 1
+
+# Read a low-bit-first ZChip weight payload. Input length fixes the exact
+# word count. Do not infer a missing byte, ignore padding or repair a word.
+fn weigh_packed(left: vec, payload: vec, factor: f64) -> i64:
+    let n = len(left)
+    assert(n >= 1 and n <= 16)
+    let expected = (14 * n + 7) / 8
+    if len(payload) != expected:
+        print("REJECT LENGTH", expected)
+        return 0
+    let inputs = zeros(n)
+    let weights = zeros(n)
+    let pending = 0
+    let bits = 0
+    let pos = 0
+    for i in range(n):
+        assert(left[i] >= -16 and left[i] <= 15)
+        inputs[i] = pack5(left[i])
+        for j in range(2):
+            if bits < 14:
+                let b = payload[pos]
+                if b < 0 or b > 255:
+                    print("REJECT BYTE", pos + 1)
+                    return 0
+                pending = pending | (b << bits)
+                bits += 8
+                pos += 1
+        weights[i] = pending & 16383
+        pending = pending >> 14
+        bits -= 14
+    assert(pos == len(payload) and bits >= 0 and bits < 8)
+    if pending != 0:
+        print("REJECT PADDING", bits)
+        return 0
+    return weigh(inputs, weights, 1, factor)
+
+# Exercise the same importer as the lab. Each one-bit change must fail,
+# including changes in the two high padding bits of this one-word row.
+fn check_packed():
+    let x = zeros(1)
+    x[0] = 3
+    let bytes = zeros(2)
+    let word = v14(11)
+    for i in range(16):
+        let damaged = word ^ (1 << i)
+        bytes[0] = damaged & 255
+        bytes[1] = damaged >> 8
+        assert(weigh_packed(x, bytes, 1.0) == 0)
+    let short = zeros(1)
+    assert(weigh_packed(x, short, 1.0) == 0)
+    bytes[0] = 256
+    assert(weigh_packed(x, bytes, 1.0) == 0)
+    print("CHECK PACKED", 18)
 
 # Example vectors
 fn main():

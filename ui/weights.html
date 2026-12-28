@@ -3,6 +3,7 @@
 #weights .grid>*{min-width:0}
 #weights .panel{align-self:start}
 #weights .labels{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+#weights .formats{display:flex;gap:.5rem;flex-wrap:wrap}
 #weights textarea{min-height:88px}
 #weights .presets,#weights .weight-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
 #weights .presets button{flex:1 auto}
@@ -42,6 +43,7 @@
 <button class="mini" id="weightDesktop">TalkToAi</button>
 <button class="mini" id="weightMind">ZChip Mind</button>
 <button class="mini" id="weightGuide">Guide row</button>
+<button class="mini" id="weightCancel">Cancellation</button>
 </div>
 <p class="sub" id="weightOrigin"></p>
 <form id="weightForm" novalidate>
@@ -50,6 +52,7 @@
 <option value="0">Signed integers on both sides</option>
 <option value="1">ZMath words | ZChip words</option>
 <option value="2">Signed integers | ZMath words</option>
+<option value="3">Signed integers | packed ZChip bytes</option>
 </select>
 <label for="weightLine">Inputs | weights</label>
 <textarea id="weightLine" rows="3" maxlength="640" spellcheck="false" aria-describedby="weightHint"></textarea>
@@ -79,7 +82,9 @@
 <p id="weightComparison"></p>
 </div>
 <div class="panel">
-<div class="labels"><h2 id="weightTrace">Inside the sum</h2><button class="mini" id="weightRaw">Use as raw words</button></div>
+<div class="labels"><h2 id="weightTrace">Inside the sum</h2>
+<div class="formats"><button class="mini" id="weightRaw">Use as raw words</button>
+<button class="mini" id="weightBytes">Use packed bytes</button></div></div>
 <div class="scroll" tabindex="0" role="region" aria-labelledby="weightTrace">
 <table>
 <thead><tr><th scope="col">Term</th><th scope="col">Input</th><th scope="col">Word</th><th scope="col">Weight</th><th scope="col">ZChip</th><th scope="col">ZMath</th><th scope="col">Product</th></tr></thead>
@@ -87,13 +92,23 @@
 </table>
 </div>
 <p class="sub">Input words use ZMath. The ZChip and ZMath columns show two encodings of the same signed weight. Only the converted weight enters the sum.</p>
+<details id="weightEffects">
+<summary id="weightEffectTitle">What changes if conversion is skipped?</summary>
+<p class="sub">Each change is the skipped product minus the correct product. The running column adds the changes before scaling.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="weightEffectTitle">
+<table>
+<thead><tr><th scope="col">Term</th><th scope="col">Input</th><th scope="col">Weight</th><th scope="col">Misread as</th><th scope="col">Change</th><th scope="col">Running</th></tr></thead>
+<tbody id="weightEffectsBody"></tbody>
+</table>
+</div>
+</details>
 <details class="weight-bits">
 <summary>Inspect 14-bit words and packed bytes</summary>
 <pre id="weightBits" tabindex="0" aria-label="Input, ZChip weight and converted ZMath weight in binary"></pre>
 <p class="sub">The ZChip Mind weight payload stores the least significant bits first. These hexadecimal bytes exclude the file header and row scale. A partial final byte has zero padding.</p>
 <code id="weightPacked" tabindex="0" aria-label="Packed ZChip weight bytes"></code>
 </details>
-<h3 id="weightCmdLabel">Try the integer sum in TalkToAi Code 9.8</h3>
+<h3 id="weightCmdLabel">Try the integer sum in TalkToAi Code</h3>
 <code id="weightCmd" aria-labelledby="weightCmdLabel" tabindex="0"></code>
 <div class="actions weight-tools"><button id="weightEdit">Edit in Code</button><button id="weightSource">Save .zm</button><button id="weightSave">Save tagged JSON</button></div>
 </div>
@@ -101,7 +116,7 @@
 <div class="panel">
 <div class="check">
 <button class="mini" id="weightCheck">Run V14 self-check</button>
-<p class="sub" id="weightReport" role="status">Test all 16,384 raw inputs, 1,024 signed products and both reference examples.</p>
+<p class="sub" id="weightReport" role="status">Test all 16,384 raw inputs, 1,024 signed products, packed bytes and cancellation.</p>
 </div>
 <details class="sp">
 <summary>Why the convention matters</summary>

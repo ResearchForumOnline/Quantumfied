@@ -6,7 +6,9 @@ An offline quantum simulation lab by Shafaet Brady Hussain, built with [ZMath Co
 
 [Quantumfied Chat v2 · Kaggle preview](chat/) includes a 3.43 MB GGUF model, native ZMath V14 weights and a strict offline lesson lookup.
 
-## Quantumfied 1.1.0-preview.1 · Signed V14 weights
+## Quantumfied 1.1.0-preview.2 · Signed V14 weights
+
+Preview 2 can read a packed ZChip weight row. Choose **ZChip Mind** and **Use packed bytes** to see the 13-byte example. Select **Cancellation** to see the effect of each signed conversion. Change the first input to 2 and calculate again to separate the two totals.
 
 Open **V14 weights** or enter `/v14 dot 3 -4 | -5 2` in **Auto check**. The TalkToAi example returns −23. Choose **ZChip Mind** to inspect seven packed weights and a scaled result of −31.5. **Guide row** uses eight real weights from the bundled offline guide with sample inputs.
 

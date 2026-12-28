@@ -4,6 +4,7 @@ function initWeights() {
   const problem = $('weightProblem'), results = $('weightResults'), pending = $('weightPending');
   const run = source => zrequest('run', source).output;
   const presets = {
+    weightCancel: 'Two product changes cancel. Look at the running change, then replace the first input with 2.',
     weightDesktop: 'TalkToAi Code uses two signed lists. Try changing −4 to 4 and compare both sums.',
     weightMind: 'Seven terms and a scale of 0.5 from the ZChip Mind format 1 test. The expected result is −31.5.',
     weightGuide: 'Actual guide weights and scale from head.weight, row 4, columns 0–7. These sample inputs test part of the Auto row. They do not predict an action.'
@@ -15,13 +16,15 @@ function initWeights() {
     $('weightHint').textContent = [
       'Use 1 to 16 integers from −16 to 15 on each side. You can also paste a /v14 dot command.',
       'Enter 1 to 16 words on each side, in decimal or as 0b and exactly 14 bits. Use ZMath inputs and ZChip weights.',
-      'Use signed inputs from −16 to 15 and raw ZMath weight words, up to 16 on each side.'
+      'Use signed inputs from −16 to 15 and raw ZMath weight words, up to 16 on each side.',
+      'Use 1 to 16 signed inputs, then | and the ZChip weight bytes in hexadecimal. Example: 3 -4 | 7a 86 54 0b. Keep the row scale separate.'
     ][mode.value];
   }
   function clear() {
     revision++;
     current = null;
     results.hidden = true;
+    pending.textContent = 'Values changed. Calculate again to update the result.';
     pending.hidden = false;
     problem.textContent = '';
   }
@@ -31,29 +34,41 @@ function initWeights() {
     problem.textContent = error.message;
   }
   function render(result) {
-    const {dot, scaled, skipped, terms} = result;
+    const {dot, scaled, skipped, terms, effects, shift, changed} = result;
     $('weightDot').textContent = dot;
     const displayed = Number(scaled.toPrecision(10));
     $('weightScaled').textContent = (scaled === displayed ? '' : '≈ ') + displayed;
     $('weightSkipped').textContent = skipped;
-    $('weightComparison').textContent = dot === skipped
-      ? 'These integer sums match. A matching sum alone cannot tell you which convention was used.'
-      : 'Skipping the conversion changes the integer sum by ' + Math.abs(dot - skipped) + ' before scaling.';
+    $('weightComparison').textContent = shift !== 0
+      ? 'Skipping conversion ' + (shift > 0 ? 'raises' : 'lowers') + ' the integer sum by ' + Math.abs(shift) + ' before scaling.'
+      : changed ? 'The changes to ' + changed + ' products cancel. Both totals match even though the weights were misread.'
+      : 'All inputs are zero. Both totals stay at zero even when the weights are misread.';
     const body = $('weightBody');
+    const detail = $('weightEffectsBody');
     body.replaceChildren();
+    detail.replaceChildren();
+    const signed = n => n > 0 ? '+' + n : String(n);
     terms.forEach((t, i) => {
       const tr = body.insertRow(), th = document.createElement('th');
       th.scope = 'row';
       th.textContent = i + 1;
       tr.append(th);
       for (const n of [t.x, t.input, t.w, t.offset, t.converted, t.product]) tr.insertCell().textContent = n;
+      const row = detail.insertRow(), head = document.createElement('th');
+      head.scope = 'row';
+      head.textContent = i + 1;
+      row.append(head);
+      const effect = effects[i];
+      for (const n of [t.x, t.w, effect.raw, signed(effect.delta), signed(effect.cumulative)]) row.insertCell().textContent = n;
     });
+    if (changed && !shift) $('weightEffects').open = true;
     $('weightBits').textContent = [' #  ZMath input     ZChip weight    ZMath weight',
       ...terms.map((t, i) => String(i + 1).padStart(2, ' ') + '  ' +
         [t.input, t.offset, t.converted].map(binary).join('  '))].join('\n');
     $('weightPacked').textContent = result.packed;
     $('weightCmd').textContent = result.command;
-    $('weightRaw').disabled = mode.value === '1';
+    $('weightRaw').textContent = mode.value === '1' ? 'Use signed integers' : 'Use as raw words';
+    $('weightBytes').disabled = mode.value === '3';
     pending.hidden = true;
     problem.textContent = '';
     current = result;
@@ -80,7 +95,7 @@ function initWeights() {
   }
   function example(id) {
     try {
-      const sample = id === 'weightDesktop' ? weightLab.desktop :
+      const sample = id === 'weightCancel' ? weightLab.cancellation : id === 'weightDesktop' ? weightLab.desktop :
         id === 'weightMind' ? weightLab.mind : weightLab.guide(LM, MODEL);
       show(sample, presets[id], id);
     } catch (e) { fail(e); }
@@ -92,8 +107,14 @@ function initWeights() {
   };
   $('weightForm').onsubmit = e => { e.preventDefault(); calculate(); };
   $('weightRaw').onclick = () => {
-    if (current) show(weightLab.readTagged(JSON.stringify(current.tagged)),
+    if (!current) return;
+    if (mode.value === '1') show({mode:0, line:current.command, scale:current.tagged.weights.row_scale},
+      'The same signed values with the original scale.');
+    else show(weightLab.readTagged(JSON.stringify(current.tagged)),
       'The same inputs and weights, now in their separate V14 conventions.');
+  };
+  $('weightBytes').onclick = () => {
+    if (current) show(weightLab.asPacked(current), 'ZMath read the packed bytes and checked the final padding bits.');
   };
   $('weightEdit').onclick = () => {
     if (!current) return;
@@ -116,7 +137,9 @@ function initWeights() {
     const file = event.target.files[0];
     if (!file) return;
     event.target.value = '';
-    const request = ++revision;
+    clear();
+    pending.textContent = 'Reading the tagged V14 file…';
+    const request = revision;
     try {
       if (file.size > 8192) throw Error('Choose a JSON example smaller than 8 KiB.');
       const text = await file.text();
@@ -130,7 +153,7 @@ function initWeights() {
     const report = $('weightReport');
     try {
       weightLab.check(SOURCE.weights, run);
-      report.textContent = 'Passed. 32 primary words, 16,352 rejected inputs, 1,024 products, both examples and a JSON round trip.';
+      report.textContent = 'Passed. 32 primary words, 16,352 rejected inputs, 1,024 products, cancellation, a JSON round trip and 18 rejected packed inputs.';
     } catch (e) { report.textContent = 'Self-check failed. ' + e.message; }
   };
   return lineFromGuide => {

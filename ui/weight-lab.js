@@ -5,6 +5,7 @@ const weightLab = (() => {
   const zmath = 'zmath-twos5', zchip = 'zchip-offset16';
   const desktop = {mode: 0, line: '3 -4 | -5 2', scale: 1};
   const mind = {mode: 0, line: '2 3 4 5 6 7 -5 | -16 -7 -1 0 1 9 15', scale: 0.5};
+  const cancellation = {mode: 0, line: '1 1 | 1 -1', scale: 1};
   const vectors = (left, right) => left.join(' ') + ' | ' + right.join(' ');
 
   // A small read-only slice of the exact guide shipped with this build.
@@ -29,15 +30,25 @@ const weightLab = (() => {
   }
 
   function validate({mode, x, w, scale}) {
-    if (![0, 1, 2].includes(mode)) throw Error('Choose an input format.');
-    if (!Array.isArray(x) || !Array.isArray(w) || x.length !== w.length || x.length < 1 || x.length > 16)
+    if (![0, 1, 2, 3].includes(mode)) throw Error('Choose an input format.');
+    if (!Array.isArray(x) || !Array.isArray(w) || x.length < 1 || x.length > 16)
+      throw Error('Enter 1 to 16 inputs and their matching weights.');
+    if (mode !== 3 && x.length !== w.length)
       throw Error('Enter two lists of the same length, with 1 to 16 values each.');
+    if (mode === 3 && (w.length < 1 || w.length > 28))
+      throw Error('Use up to 28 space-separated hexadecimal bytes.');
     if (!Number.isFinite(scale) || scale < 0.000001 || scale > 1000000)
       throw Error('Use a row scale from 0.000001 to 1,000,000.');
-    for (const [items, words] of [[x, mode === 1], [w, mode !== 0]]) {
-      if (!items.every(n => Number.isInteger(n) && (words ? n >= 0 && n < 16384 : n >= -16 && n <= 15)))
-        throw Error(words ? 'A raw word must be between 0 and 16383.' : 'Signed values must be whole numbers from −16 to 15.');
+    function check(items, min, max, error) {
+      for (const n of items) if (!Number.isInteger(n) || n < min || n > max) throw Error(error);
     }
+    const signed = items => check(items, -16, 15, 'Signed values must be whole numbers from −16 to 15.');
+    const words = items => check(items, 0, 16383, 'A raw word must be between 0 and 16383.');
+    if (mode === 1) words(x);
+    else signed(x);
+    if (mode === 3) check(w, 0, 255, 'Invalid packed byte.');
+    else if (mode === 0) signed(w);
+    else words(w);
     return {mode, x, w, scale};
   }
 
@@ -48,6 +59,10 @@ const weightLab = (() => {
     const sides = clean.replace(command, '').split('|');
     if (sides.length !== 2 || sides.some(s => !s.trim())) throw Error('Separate inputs and weights with one | character.');
     const [x, w] = sides.map((side, i) => side.trim().split(/\s+/).map(value => {
+      if (i === 1 && mode === 3) {
+        if (!/^[\da-f]{2}$/i.test(value)) throw Error('Each packed byte needs two hexadecimal digits, for example 2d 8e.');
+        return parseInt(value, 16);
+      }
       if (/^-?\d{1,5}$/.test(value)) return Number(value);
       if ((i ? mode !== 0 : mode === 1) && /^0b[01]{14}$/i.test(value)) return Number(value);
       throw Error('Use space-separated whole numbers. A binary word needs 0b and exactly 14 bits.');
@@ -65,9 +80,10 @@ const weightLab = (() => {
   function program(source, values) {
     const {mode, x, w, scale} = validate(values);
     const literal = Number.isInteger(scale) ? scale + '.0' : String(scale);
-    return library(source) + '    let x = zeros(' + x.length + ')\n    let w = zeros(' + w.length + ')\n' +
-      x.map((v, i) => '    x[' + i + '] = ' + v + '\n    w[' + i + '] = ' + w[i] + '\n').join('') +
-      '    weigh(x, w, ' + mode + ', ' + literal + ')\n';
+    const vector = (name, items) => '    let ' + name + ' = zeros(' + items.length + ')\n' +
+      items.map((v, i) => '    ' + name + '[' + i + '] = ' + v + '\n').join('');
+    const call = mode === 3 ? 'weigh_packed(x, w, ' : 'weigh(x, w, ' + mode + ', ';
+    return library(source) + vector('x', x) + vector('w', w) + '    ' + call + literal + ')\n';
   }
 
   function calculate(source, run, sample) {
@@ -77,15 +93,23 @@ const weightLab = (() => {
     const fail = () => { throw Error('The ZMath result did not match the expected format or arithmetic.'); };
     const total = lines.pop();
     if (total[0] === 'REJECT') {
+      if (total[1] === 'LENGTH') throw Error('These inputs require exactly ' + Number(total[2]) + ' packed bytes.');
+      if (total[1] === 'PADDING') throw Error('The high ' + Number(total[2]) + ' padding bits of the last byte must be zero.');
+      if (total[1] === 'BYTE') throw Error('Invalid packed byte at position ' + Number(total[2]) + '.');
       const side = total[1] === 'INPUT' ? 'Input' : 'Weight';
       throw Error(side + ' ' + Number(total[2]) + ' is not a primary V14 word. No result was calculated.');
     }
-    const bytes = lines.splice(values.x.length).map(row => {
+    const n = values.x.length;
+    const changes = lines.splice(n, n);
+    const compare = lines.splice(n, 1)[0];
+    if (changes.length !== n || compare?.[0] !== 'COMPARE' || compare.length !== 3) fail();
+    const bytes = lines.splice(n).map(row => {
       const byte = Number(row[1]);
       if (row[0] !== 'BYTE' || row.length !== 2 || !Number.isInteger(byte) || byte < 0 || byte > 255) fail();
       return byte;
     });
-    if (bytes.length !== Math.ceil(14 * values.x.length / 8)) fail();
+    if (bytes.length !== Math.ceil(14 * n / 8)) fail();
+    if (values.mode === 3 && (bytes.length !== values.w.length || bytes.some((b,i) => b !== values.w[i]))) fail();
     if (total[0] !== 'TOTAL' || total.length !== 4 || lines.length !== values.x.length) fail();
     const terms = lines.map((row, i) => {
       if (row[0] !== 'TERM' || row.length !== 7) fail();
@@ -94,12 +118,22 @@ const weightLab = (() => {
       if (!data.every(Number.isSafeInteger) || ![input, offset, converted].every(v => v > 0 && v < 16384) ||
           x < -16 || x > 15 || w < -16 || w > 15 || x*w !== product ||
           (values.mode === 1 ? input : x) !== values.x[i] ||
-          [w, offset, converted][values.mode] !== values.w[i]) fail();
+          (values.mode !== 3 && [w, offset, converted][values.mode] !== values.w[i])) fail();
       return {x, input, w, offset, converted, product};
     });
+    let running = 0;
+    const effects = changes.map((row,i) => {
+      const {x,w,product} = terms[i];
+      const [raw, delta, cumulative] = row.slice(1).map(Number);
+      if (row[0] !== 'CHANGE' || row.length !== 4 || raw !== (w < 0 ? w+16 : w-16) ||
+          delta !== x*raw-product || cumulative !== running+delta) fail();
+      running = cumulative;
+      return {raw, delta, cumulative};
+    });
+    const [shift, changed] = compare.slice(1).map(Number);
     const [dot, skipped, scaled] = total.slice(1).map(Number);
-    if (terms.reduce((sum, t) => sum + t.product, 0) !== dot ||
-        terms.reduce((sum, t) => sum + t.x*(t.w < 0 ? t.w+16 : t.w-16), 0) !== skipped ||
+    if (shift !== running || changed !== effects.filter(e => e.delta !== 0).length || skipped !== dot+shift ||
+        terms.reduce((sum, t) => sum + t.product, 0) !== dot ||
         !Number.isFinite(scaled) || dot * values.scale !== scaled) fail();
     const left = terms.map(t => t.input), right = terms.map(t => t.offset);
     // Check the compact ZChip byte sequence independently, including tail padding.
@@ -113,7 +147,12 @@ const weightLab = (() => {
       inputs: {codebook: 'V14', signed_mapping: zmath, words: left},
       weights: {codebook: 'V14', signed_mapping: zchip, words: right, row_scale: values.scale}
     };
-    return {code, terms, dot, skipped, scaled, command, tagged, packed};
+    return {code, terms, dot, skipped, scaled, command, tagged, packed, effects, shift, changed};
+  }
+
+  function asPacked(result) {
+    return {mode:3, line:result.terms.map(t => t.x).join(' ') + ' | ' + result.packed,
+      scale:result.tagged.weights.row_scale};
   }
 
   function readTagged(text) {
@@ -129,13 +168,21 @@ const weightLab = (() => {
   function check(source, run) {
     const result = run(library(source) + '    check_words()\n').trim();
     if (result !== 'CHECK 32 16352 1024') throw Error('Unexpected V14 self-check result.');
+    const damaged = run(library(source) + '    check_packed()\n').trim().split(/\r?\n/);
+    const expected = [...Array(14).fill('REJECT WEIGHT 1'), 'REJECT PADDING 2', 'REJECT PADDING 2',
+      'REJECT LENGTH 2', 'REJECT BYTE 1', 'CHECK PACKED 18'];
+    if (damaged.length !== expected.length || damaged.some((value,i) => value !== expected[i]))
+      throw Error('The packed weight checks did not reject all malformed inputs.');
     const a = calculate(source, run, desktop), b = calculate(source, run, mind);
     const restored = calculate(source, run, readTagged(JSON.stringify(b.tagged)));
+    const unpacked = calculate(source, run, asPacked(b));
+    const balanced = calculate(source, run, cancellation);
     if (b.packed !== '2d 8e d3 62 1f 28 f8 9a 63 23 1d 1d 03') throw Error('ZChip payload bytes did not match.');
     if (a.dot !== -23 || a.skipped !== 89 || b.dot !== -63 || b.scaled !== -31.5 ||
-        restored.scaled !== b.scaled) throw Error('One of the reference examples failed.');
+        restored.scaled !== b.scaled || unpacked.scaled !== b.scaled || unpacked.packed !== b.packed ||
+        balanced.shift !== 0 || balanced.changed !== 2) throw Error('One of the reference examples failed.');
     return result;
   }
-  return {desktop, mind, guide, parse, program, calculate, readTagged, check};
+  return {desktop, mind, cancellation, guide, parse, program, calculate, readTagged, asPacked, check};
 })();
 if (typeof module !== 'undefined') module.exports = weightLab;
