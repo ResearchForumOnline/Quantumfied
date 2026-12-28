@@ -1,6 +1,6 @@
 # Signed V14 weights in Quantumfied
 
-**Quantumfied 1.1.0-preview.2** adds packed-row import and a term-by-term comparison to the offline QF-1 simulator. Open `Quantumfied.html` and choose **V14 weights**. WebAssembly runs [weights.zm](../engine/weights.zm) on your computer. You can inspect the source, modify each term and save a reproducible example. The standalone page loads no network resources.
+**Quantumfied 1.1.0-preview.3** keeps packed-row import and a term-by-term comparison to the offline QF-1 simulator. Open `Quantumfied.html` and choose **V14 weights**. WebAssembly runs [weights.zm](../engine/weights.zm) on your computer. You can inspect the source, modify each term and save a reproducible example. The standalone page loads no network resources.
 
 ## Four starting points
 

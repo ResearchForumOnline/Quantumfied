@@ -31,14 +31,14 @@ def build():
         'CHIPBIN': base64.b64encode((root/'engine/transmon.zmb').read_bytes()).decode(),
         'CHIPHDL': '\n'.join(read(root/'hardware'/name) for name in ('four.v', 'frame.v', 'compact.v')),
         'SOURCE': {p.stem: read(p) for p in sorted((root/'engine').glob('*.zm'))
-                   if p.name not in ('chip.zm', 'check.zm')},
+                   if p.name not in ('chip.zm', 'check.zm', 'planning.zm')},
         'NOTICES': '\n\n'.join(read(p) for p in sorted(runtime.glob('*.txt'))),
         'SNAPSHOT': json.loads(read(home/'snapshot.json')),
         'RECEIPTS': json.loads(read(home/'records.json')),
         'BINARY': base64.b64encode((runtime/'zmath.wasm').read_bytes()).decode()
     }
     parts = [f'const {name}={dumps(value)};' for name, value in data.items()]
-    scripts = ('guide', 'chip', 'research', 'replay', 'terminal', 'evidence', 'weight-lab', 'weights', 'app')
+    scripts = ('planning', 'run-plan', 'guide', 'chip', 'research', 'replay', 'terminal', 'evidence', 'weight-lab', 'weights', 'app')
     ui = [read(guide/'model.js')] + [read(home/(name+'.js')) for name in scripts]
     sections = {
         '<!--guide-->': read(home/'guide.html'),

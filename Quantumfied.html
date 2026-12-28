@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
-<title>Quantumfied · QF-1 · 1.1.0-preview.2</title>
+<title>Quantumfied · QF-1 · 1.1.0-preview.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#132f36;background:#f4f5f2}main,header>div,footer{max-width:1190px;margin:auto;padding:0 30px}header{color:#f6faf9;background:#0e2d34}header>div,.row,nav{display:flex;align-items:center;gap:14px}.row,header>div{justify-content:space-between;flex-wrap:wrap}header>div{padding-top:17px;padding-bottom:17px}.logo{font-size:22px;font-weight:650;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}.logo i{width:31px;height:31px;border:1px solid #83ead1;border-radius:100%;display:grid;place-items:center}.logo i:after{content:'';width:19px;height:19px;border:1px solid #83ead1;background:radial-gradient(circle,#ffaf6a 2px,transparent 3px);transform:rotate(16deg)}
 small,.sub{font-size:13px;color:#577079}.label,th,.mono,output,pre,.tag{font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}.tag,.label,th{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}.tag{color:#9be4d1}.label{color:#287569}nav{gap:22px;overflow:auto;border-bottom:1px solid #ccd6d4;margin-bottom:22px}button,select,input{font:inherit;color:inherit;border:1px solid #b6c8c9;background:#fff;border-radius:7px;padding:9px 12px;max-width:100%;min-width:0}button{font-weight:600;cursor:pointer}button:hover{background:#e7f6f0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e59852;outline-offset:2px}button.primary,button[aria-pressed=true]{background:#08695f;color:white;border-color:#08695f}.primary{width:100%;margin-top:18px}nav button{border:none;background:none;border-bottom:3px solid transparent;padding:15px 2px 12px;border-radius:0;color:#607779;white-space:nowrap}nav button[aria-current=true]{color:#0b635a;border-color:#0b7569}h1,h2,h3,p{margin:0}h1{font-weight:650;letter-spacing:-1px;font-size:clamp(25px,3vw,35px)}h2{font-size:20px;letter-spacing:-.4px;font-weight:650}h3{font-weight:600;font-size:16px}p{margin:6px 0 13px}.intro{margin:0 0 20px;color:#526a70}.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}.panel{border:1px solid #d6dfdd;border-radius:14px;padding:21px;background:white;min-width:0}.stack{display:grid;gap:16px;min-width:0;align-content:start}label{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}input,select{width:100%}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}.seg button{padding:6px 5px}.board{color:white;background:#0c3038;background-image:radial-gradient(#34606a 0.65px,transparent 0.75px);background-size:14px 14px;border-color:#173e49;display:grid;grid-template-columns:1fr minmax(210px,43%);gap:12px;align-items:center}.board svg{width:100%;max-height:275px}.board .sub{color:#b7cfce}.board strong{display:block;font-size:28px;font-weight:550;letter-spacing:-.7px;margin:6px 0}.board .info{border-top:1px solid #426169;padding:10px 0}.board output{color:#a8edd8;font-size:15px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 7px;border-bottom:1px solid #e4ebe9;text-align:right}th{color:#59747b;font-size:11px}td:first-child,th:first-child{text-align:left}tr:last-child td{border:none}.bar{height:8px;background:#eaf0ef;border-radius:4px;overflow:hidden;min-width:46px}.bar i{display:block;height:100%;background:#159680;border-radius:4px}td.track{width:30%}.flag{margin-top:10px;padding:10px;background:#e8f6f0;color:#145c50;border-radius:6px;font-size:14px}.warn,#error{background:#fff0de;color:#904114}#error{padding:12px;border-radius:8px;margin:18px 0}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{font-size:13px;padding:7px 10px}details{font-size:14px}summary{color:#12685e;cursor:pointer;font-weight:600}pre{max-height:250px;overflow:auto;color:#e6f9ff;background:#132f36;border-radius:8px;padding:16px;font-size:13px}.scroll{overflow:auto}footer{padding:24px 30px;font-size:12px;color:#5b7177}footer p{margin:0}.big{font-size:25px;letter-spacing:-.5px;font-weight:600}section[hidden],div[hidden]{display:none}input[type=range]{accent-color:#087367;padding:0}.chipnum{font:600 28px "Segoe UI",sans-serif;fill:white}.foot{font-size:12px;opacity:.88}.note{padding:10px 0 0}.sp{margin-top:18px}#runtime{font-size:12px;white-space:nowrap}#runtime.ready:before{content:"● ";color:#70eac3}
@@ -59,7 +59,7 @@ small,.sub{font-size:13px;color:#577079}.label,th,.mono,output,pre,.tag{font-fam
 <p class="foot note" id="note"></p>
 </div><div class="panel"><h3>Inspect the program</h3>
 <p class="sub">The offline WebAssembly binary runs the embedded ZMath Code source. The circuit file reproduces the quantum register. The controller supplies any classical parity.</p>
-<div class="actions"><button id="saveq">Circuit .zq</button><button id="savezm">Source .zm</button><button id="savecsv">Results .csv</button></div></div></div>
+<div class="actions"><button id="saveq" disabled>Circuit .zq</button><button id="savezm" disabled>Source .zm</button><button id="savecsv" disabled>Results .csv</button></div></div></div>
 <div class="stack">
 <div class="panel board">
 <div><span class="tag" id="badge">Phase register</span><strong id="command">Preparing</strong>
@@ -77,7 +77,7 @@ small,.sub{font-size:13px;color:#577079}.label,th,.mono,output,pre,.tag{font-fam
 <div class="panel">
 <div class="row"><span class="label">03 / Ideal simulation</span><span class="sub" id="meta"></span></div>
 <div id="out" aria-live="polite"></div>
-<div class="flag" id="status"></div>
+<div class="flag" id="status" role="status"></div>
 <details class="sp"><summary>Inspect gate sequence and binary words</summary><pre id="src"></pre></details>
 </div></div></div></section>
 <section id="find" hidden><h1>Search the 5° grid</h1><p class="intro">For the four allowed totals 0, a, b and a + b, enumerate all 72 × 72 ordered pairs of rotations. The controller tracks parity.</p>
@@ -314,7 +314,7 @@ textarea{width:100%;resize:vertical;font:14px/1.55 Consolas,monospace;color:#173
 </div>
 </section>
 </main>
-<footer><p>Quantumfied · 1.1.0-preview.2 · Shafaet Brady Hussain’s ZMath Code 0.1.9 preview · Local CPU simulation</p><details><summary>Build and licence notices</summary><pre id="notice"></pre></details></footer>
+<footer><p>Quantumfied · 1.1.0-preview.3 · Shafaet Brady Hussain’s ZMath Code 0.1.9 preview · Local CPU simulation</p><details><summary>Build and licence notices</summary><pre id="notice"></pre></details></footer>
 <script>// Copyright 2018 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -981,6 +981,729 @@ function localGuide(meta,bytes,alphabet){
  }
 }
 if(typeof module!=='undefined')module.exports=localGuide;
+
+/* Generated by ZMath Code. Classic browser script or CommonJS. */
+;(function () {
+"use strict"
+// Generated by ZMath Code 0.1.13. Edit the .zm source, then regenerate.
+// Integer program SHA-256 bdadb3f4eecb4f08e5697c557a266763486b77901f900848d92ee957bcd09897
+const words = [3629,7257,6325,4461,733,1465,2929,5857,6458,2894,4002,1658,5578,4782,7270,502,15882,9114,11602,10806,14726,12382,13490,9926,10525,13453,14917,15649,11921,10057,9125,12753].map(BigInt)
+const table = new Map(words.map((x,i) => [x,BigInt(i)]))
+const i64 = x => BigInt.asIntN(64,x)
+const bits = x => {
+    let n = 0n
+    for (x = BigInt.asUintN(64,x); x; x &= x-1n) n++
+    return n
+}
+const program = [], names = new Map()
+for (const line of `fn engine_id 1 78 0
+len 1 0 0 0 5
+const 2 0 0 6 5
+!= 3 1 2 0 5
+jz 7 3 0 0 5
+const 4 0 0 1 6
+neg 5 4 0 0 6
+ret 0 5 0 0 6
+const 6 0 0 0 7
+load 7 0 6 0 7
+const 8 0 0 0 7
+< 9 7 8 0 7
+const 10 0 0 1 7
+jnz 18 9 0 0 7
+const 11 0 0 0 7
+load 12 0 11 0 7
+const 13 0 0 4095 7
+> 14 12 13 0 7
+bool 10 14 0 0 7
+const 15 0 0 1 7
+jnz 25 10 0 0 7
+const 16 0 0 1 7
+load 17 0 16 0 7
+const 18 0 0 0 7
+< 19 17 18 0 7
+bool 15 19 0 0 7
+const 20 0 0 1 7
+jnz 32 15 0 0 7
+const 21 0 0 1 7
+load 22 0 21 0 7
+const 23 0 0 8 7
+> 24 22 23 0 7
+bool 20 24 0 0 7
+jz 36 20 0 0 7
+const 25 0 0 1 8
+neg 26 25 0 0 8
+ret 0 26 0 0 8
+const 27 0 0 0 9
+const 28 0 0 2 9
+move 29 28 0 0 9
+const 30 0 0 1 9
+< 31 27 29 0 9
+jz 62 31 0 0 9
+move 32 27 0 0 9
+const 33 0 0 2 10
++ 34 32 33 0 10
+load 35 0 34 0 10
+const 36 0 0 0 10
+< 37 35 36 0 10
+const 38 0 0 1 10
+jnz 56 37 0 0 10
+const 39 0 0 2 10
++ 40 32 39 0 10
+load 41 0 40 0 10
+const 42 0 0 1 10
+> 43 41 42 0 10
+bool 38 43 0 0 10
+jz 60 38 0 0 10
+const 44 0 0 1 11
+neg 45 44 0 0 11
+ret 0 45 0 0 11
+advance 27 27 30 0 9
+jmp 40 0 0 0 9
+const 46 0 0 4 12
+load 47 0 46 0 12
+const 48 0 0 1 12
+< 49 47 48 0 12
+const 50 0 0 1 12
+jnz 73 49 0 0 12
+const 51 0 0 4 12
+load 52 0 51 0 12
+const 53 0 0 1000000 12
+> 54 52 53 0 12
+bool 50 54 0 0 12
+const 55 0 0 1 12
+jnz 80 50 0 0 12
+const 56 0 0 5 12
+load 57 0 56 0 12
+const 58 0 0 1 12
+< 59 57 58 0 12
+bool 55 59 0 0 12
+const 60 0 0 1 12
+jnz 87 55 0 0 12
+const 61 0 0 5 12
+load 62 0 61 0 12
+const 63 0 0 2147483646 12
+> 64 62 63 0 12
+bool 60 64 0 0 12
+jz 91 60 0 0 12
+const 65 0 0 1 13
+neg 66 65 0 0 13
+ret 0 66 0 0 13
+const 67 0 0 1 14
+load 68 0 67 0 14
+const 69 0 0 5 14
+< 70 68 69 0 14
+jz 98 70 0 0 14
+const 71 0 0 0 15
+ret 0 71 0 0 15
+const 72 0 0 1 16
+load 73 0 72 0 16
+const 74 0 0 5 16
+== 75 73 74 0 16
+jz 105 75 0 0 16
+const 76 0 0 1 17
+ret 0 76 0 0 17
+const 77 0 0 2 18
+ret 0 77 0 0 18
+fn settings 1 17 0
+call 1 0 0 0 23 0
+move 2 1 0 0 23
+const 3 0 0 0 24
+< 4 2 3 0 24
+jz 8 4 0 0 24
+const 5 0 0 1 25
+neg 6 5 0 0 25
+ret 0 6 0 0 25
+const 7 0 0 0 26
+> 8 2 7 0 26
+jz 13 8 0 0 26
+const 9 0 0 3 27
+ret 0 9 0 0 27
+const 10 0 0 2 28
+load 11 0 10 0 28
+const 12 0 0 2 28
+const 13 0 0 3 28
+load 14 0 13 0 28
+* 15 12 14 0 28
++ 16 11 15 0 28
+ret 0 16 0 0 28
+fn count_slot 1 15
+const 1 0 0 0 31
+== 2 0 1 0 31
+jz 5 2 0 0 31
+const 3 0 0 0 32
+ret 0 3 0 0 32
+const 4 0 0 21 33
+== 5 0 4 0 33
+jz 10 5 0 0 33
+const 6 0 0 1 34
+ret 0 6 0 0 34
+const 7 0 0 120 35
+== 8 0 7 0 35
+jz 15 8 0 0 35
+const 9 0 0 2 36
+ret 0 9 0 0 36
+const 10 0 0 141 37
+== 11 0 10 0 37
+jz 20 11 0 0 37
+const 12 0 0 3 38
+ret 0 12 0 0 38
+const 13 0 0 1 39
+neg 14 13 0 0 39
+ret 0 14 0 0 39
+fn reconcile 5 172 0 1 2 3 4
+call 5 1 0 0 47 0
+move 6 5 0 0 47
+const 7 0 0 0 48
+< 8 6 7 0 48
+const 9 0 0 1 48
+jnz 10 8 0 0 48
+len 10 1 0 0 48
+const 11 0 0 9 48
+!= 12 10 11 0 48
+bool 9 12 0 0 48
+jz 13 9 0 0 48
+const 13 0 0 0 49
+ret 0 13 0 0 49
+const 14 0 0 0 50
+load 15 0 14 0 50
+move 16 15 0 0 50
+const 17 0 0 4 51
+load 18 0 17 0 51
+move 19 18 0 0 51
+const 20 0 0 1 52
+& 21 6 20 0 52
+move 22 21 0 0 52
+const 23 0 0 1 53
+& 24 16 23 0 53
+move 25 24 0 0 53
+call 26 2 0 0 54 16
+move 27 26 0 0 54
+const 28 0 0 0 55
+load 29 1 28 0 55
+const 30 0 0 1 55
+load 31 0 30 0 55
+!= 32 29 31 0 55
+const 33 0 0 1 55
+jnz 38 32 0 0 55
+const 34 0 0 1 55
+load 35 1 34 0 55
+!= 36 35 16 0 55
+bool 33 36 0 0 55
+jz 41 33 0 0 55
+const 37 0 0 0 56
+ret 0 37 0 0 56
+const 38 0 0 2 57
+load 39 1 38 0 57
+!= 40 39 22 0 57
+const 41 0 0 1 57
+jnz 52 40 0 0 57
+const 42 0 0 3 57
+load 43 1 42 0 57
+const 44 0 0 1 57
+>> 45 6 44 0 57
+!= 46 43 45 0 57
+bool 41 46 0 0 57
+jz 55 41 0 0 57
+const 47 0 0 0 58
+ret 0 47 0 0 58
+const 48 0 0 4 59
+load 49 1 48 0 59
+const 50 0 0 0 59
+< 51 49 50 0 59
+const 52 0 0 1 59
+jnz 66 51 0 0 59
+const 53 0 0 4 59
+load 54 1 53 0 59
+const 55 0 0 72 59
+>= 56 54 55 0 59
+bool 52 56 0 0 59
+const 57 0 0 1 59
+jnz 73 52 0 0 59
+const 58 0 0 6 59
+load 59 1 58 0 59
+const 60 0 0 0 59
+< 61 59 60 0 59
+bool 57 61 0 0 59
+jz 76 57 0 0 59
+const 62 0 0 0 60
+ret 0 62 0 0 60
+const 63 0 0 7 61
+load 64 1 63 0 61
+!= 65 64 27 0 61
+const 66 0 0 1 61
+jnz 85 65 0 0 61
+const 67 0 0 8 61
+load 68 1 67 0 61
+!= 69 68 25 0 61
+bool 66 69 0 0 61
+jz 88 66 0 0 61
+const 70 0 0 0 62
+ret 0 70 0 0 62
+len 71 4 0 0 63
+const 72 0 0 1 63
+< 73 71 72 0 63
+const 74 0 0 1 63
+jnz 97 73 0 0 63
+len 75 4 0 0 63
+const 76 0 0 256 63
+> 77 75 76 0 63
+bool 74 77 0 0 63
+jz 100 74 0 0 63
+const 78 0 0 0 64
+ret 0 78 0 0 64
+const 79 0 0 0 65
+len 80 4 0 0 65
+move 81 80 0 0 65
+const 82 0 0 1 65
+< 83 79 81 0 65
+jz 116 83 0 0 65
+move 84 79 0 0 65
+load 85 4 84 0 66
+valid14 86 85 0 0 66
+const 87 0 0 0 66
+== 88 86 87 0 66
+jz 114 88 0 0 66
+const 89 0 0 0 67
+ret 0 89 0 0 67
+advance 79 79 82 0 65
+jmp 104 0 0 0 65
+const 90 0 0 4 68
+const 91 0 0 2 68
+* 92 91 22 0 68
+- 93 90 92 0 68
+move 94 93 0 0 68
+len 95 2 0 0 69
+const 96 0 0 2 69
+* 97 94 96 0 69
+!= 98 95 97 0 69
+jz 128 98 0 0 69
+const 99 0 0 0 70
+ret 0 99 0 0 70
+const 100 0 0 0 71
+move 101 100 0 0 71
+const 102 0 0 0 72
+move 103 102 0 0 72
+const 104 0 0 1 73
+neg 105 104 0 0 73
+move 106 105 0 0 73
+const 107 0 0 0 74
+move 108 94 0 0 74
+const 109 0 0 1 74
+< 110 107 108 0 74
+jz 199 110 0 0 74
+move 111 107 0 0 74
+const 112 0 0 2 75
+* 113 112 111 0 75
+load 114 2 113 0 75
+move 115 114 0 0 75
+const 116 0 0 2 76
+* 117 116 111 0 76
+const 118 0 0 1 76
++ 119 117 118 0 76
+load 120 2 119 0 76
+move 121 120 0 0 76
+const 122 0 0 0 77
+< 123 115 122 0 77
+const 124 0 0 1 77
+jnz 158 123 0 0 77
+const 125 0 0 3 77
+> 126 115 125 0 77
+bool 124 126 0 0 77
+const 127 0 0 1 77
+jnz 163 124 0 0 77
+const 128 0 0 0 77
+< 129 121 128 0 77
+bool 127 129 0 0 77
+const 130 0 0 1 77
+jnz 167 127 0 0 77
+> 131 121 19 0 77
+bool 130 131 0 0 77
+jz 170 130 0 0 77
+const 132 0 0 0 78
+ret 0 132 0 0 78
+const 133 0 0 1 79
+== 134 22 133 0 79
+const 135 0 0 0 79
+jz 178 134 0 0 79
+const 136 0 0 1 79
+& 137 115 136 0 79
+!= 138 137 25 0 79
+bool 135 138 0 0 79
+jz 181 135 0 0 79
+const 139 0 0 0 80
+ret 0 139 0 0 80
+const 140 0 0 1 81
+<< 141 140 115 0 81
+move 142 141 0 0 81
+& 143 101 142 0 82
+const 144 0 0 0 82
+!= 145 143 144 0 82
+jz 190 145 0 0 82
+const 146 0 0 0 83
+ret 0 146 0 0 83
+| 147 101 142 0 84
+move 101 147 0 0 84
++ 148 103 121 0 85
+move 103 148 0 0 85
+== 149 115 27 0 86
+jz 197 149 0 0 86
+move 106 121 0 0 87
+advance 107 107 109 0 74
+jmp 138 0 0 0 74
+!= 150 103 19 0 88
+jz 203 150 0 0 88
+const 151 0 0 0 89
+ret 0 151 0 0 89
+const 152 0 0 0 90
+< 153 27 152 0 90
+jz 214 153 0 0 90
+len 154 3 0 0 91
+const 155 0 0 0 91
+== 156 154 155 0 91
+jz 212 156 0 0 91
+const 157 0 0 2 92
+ret 0 157 0 0 92
+const 158 0 0 0 93
+ret 0 158 0 0 93
+len 159 3 0 0 94
+const 160 0 0 2 94
+!= 161 159 160 0 94
+jz 220 161 0 0 94
+const 162 0 0 0 95
+ret 0 162 0 0 95
+const 163 0 0 0 96
+load 164 3 163 0 96
+== 165 164 106 0 96
+const 166 0 0 0 96
+jz 229 165 0 0 96
+const 167 0 0 1 96
+load 168 3 167 0 96
+== 169 168 19 0 96
+bool 166 169 0 0 96
+jz 232 166 0 0 96
+const 170 0 0 1 97
+ret 0 170 0 0 97
+const 171 0 0 0 98
+ret 0 171 0 0 98
+fn dial_sine 1 52
+const 1 0 0 0 104
+>= 2 0 1 0 104
+const 3 0 0 0 104
+jz 7 2 0 0 104
+const 4 0 0 72 104
+< 5 0 4 0 104
+bool 3 5 0 0 104
+assert -1 3 0 0 104
+const 6 0 0 36 105
+% 7 0 6 0 105
+move 8 7 0 0 105
+const 9 0 0 18 106
+> 10 8 9 0 106
+jz 17 10 0 0 106
+const 11 0 0 36 107
+- 12 11 8 0 107
+move 8 12 0 0 107
+const 13 0 0 3141592654 108
+* 14 8 13 0 108
+const 15 0 0 18 108
++ 16 14 15 0 108
+const 17 0 0 36 108
+/ 18 16 17 0 108
+move 19 18 0 0 108
+move 20 19 0 0 109
+move 21 19 0 0 110
+const 22 0 0 0 111
+const 23 0 0 8 111
+move 24 23 0 0 111
+const 25 0 0 1 111
+< 26 22 24 0 111
+jz 63 26 0 0 111
+move 27 22 0 0 111
+const 28 0 0 2 112
+* 29 28 27 0 112
+const 30 0 0 2 112
++ 31 29 30 0 112
+move 32 31 0 0 112
+* 33 20 19 0 113
+const 34 0 0 1000000000 113
+/ 35 33 34 0 113
+move 20 35 0 0 113
+* 36 20 19 0 114
+const 37 0 0 1000000000 114
+/ 38 36 37 0 114
+move 20 38 0 0 114
+const 39 0 0 1 115
++ 40 32 39 0 115
+* 41 32 40 0 115
+/ 42 20 41 0 115
+move 20 42 0 0 115
+const 43 0 0 2 116
+% 44 27 43 0 116
+const 45 0 0 0 116
+== 46 44 45 0 116
+jz 59 46 0 0 116
+- 47 21 20 0 117
+move 21 47 0 0 117
+jmp 61 0 0 0 117
++ 48 21 20 0 119
+move 21 48 0 0 119
+advance 22 22 25 0 111
+jmp 30 0 0 0 111
+const 49 0 0 36 120
+>= 50 0 49 0 120
+jz 68 50 0 0 120
+neg 51 21 0 0 121
+ret 0 51 0 0 121
+ret 0 21 0 0 122
+fn dial_coordinate 3 45
+const 3 0 0 0 127
+== 4 1 3 0 127
+const 5 0 0 1 127
+jnz 7 4 0 0 127
+const 6 0 0 1 127
+== 7 1 6 0 127
+bool 5 7 0 0 127
+assert -1 5 0 0 127
+const 8 0 0 0 128
+== 9 2 8 0 128
+const 10 0 0 1 128
+jnz 15 9 0 0 128
+const 11 0 0 1 128
+== 12 2 11 0 128
+bool 10 12 0 0 128
+assert -1 10 0 0 128
+const 13 0 0 18 129
++ 14 0 13 0 129
+const 15 0 0 72 129
+% 16 14 15 0 129
+call 17 4 0 0 129 16
+move 18 17 0 0 129
+call 19 4 0 0 130 0
+neg 20 19 0 0 130
+move 21 20 0 0 130
+move 22 18 0 0 131
+const 23 0 0 12900000 132
+move 24 23 0 0 132
+const 25 0 0 1 133
+== 26 1 25 0 133
+jz 34 26 0 0 133
+move 22 21 0 0 134
+const 27 0 0 12000000 135
+move 24 27 0 0 135
+const 28 0 0 0 136
+== 29 2 28 0 136
+jz 43 29 0 0 136
+const 30 0 0 9600000 137
+* 31 30 22 0 137
+const 32 0 0 1000000000 137
+/ 33 31 32 0 137
++ 34 24 33 0 137
+ret 0 34 0 0 137
+neg 35 18 0 0 138
+max 36 18 35 0 138
+neg 37 21 0 0 138
+max 38 21 37 0 138
+max 39 36 38 0 138
+move 40 39 0 0 138
+const 41 0 0 4072920 139
+* 42 41 22 0 139
+/ 43 42 40 0 139
++ 44 24 43 0 139
+ret 0 44 0 0 139`.split('\n')) {
+    const [op,...fields] = line.split(' ')
+    if (op === 'fn') {
+        names.set(fields[0],program.length)
+        program.push({ count:Number(fields[1]), size:Number(fields[2]), positions:new Set(fields.slice(3).map(Number)), code:[] })
+    } else {
+        const [d,a,b,imm,src,...extra] = fields
+        program[program.length-1].code.push([op,+d,+a,+b,BigInt(imm),+src,extra.map(Number)])
+    }
+}
+function input(x) {
+    if (typeof x === 'bigint' && i64(x) === x) return x
+    if (Number.isSafeInteger(x)) return BigInt(x)
+    throw new RangeError('Expected a signed 64-bit BigInt or a safe integer')
+}
+
+// The exact interface always returns BigInt, even for small results.
+function zmathCall(name,...args) {
+    if (!names.has(name)) throw new RangeError('Unknown ZMath function')
+    const entry = names.get(name)
+    const {count, positions} = program[entry]
+    if (args.length !== count) throw new RangeError('ZMath argument count')
+    const vectors = []
+    let remaining = 65536
+    const values = args.map((arg,pos) => {
+        if (!positions.has(pos)) return input(arg)
+        if (!Array.isArray(arg) && !(arg instanceof BigInt64Array)) throw new RangeError('Expected integer vector')
+        const n = arg.length
+        if (!Number.isSafeInteger(n) || n < 0 || n > remaining) throw new RangeError('ZMath vector size limit')
+        remaining -= n
+        const copy = []
+        for (let i=0; i<n; i++) copy.push(input(arg[i]))
+        return BigInt(vectors.push(copy)-1)
+    })
+    let budget = 1000000
+    function run(index,values,depth) {
+        const {count,size,code}=program[index]
+        if (values.length !== count || depth >= 64) throw new RangeError('ZMath argument count or call-depth limit')
+        const r=values.concat(Array(size-count).fill(0n))
+        let pc=0
+        while (true) {
+            if (--budget < 0) throw new RangeError('ZMath step limit')
+            const [op,d,a,b,imm,line,extra]=code[pc++]
+            const x=r[a], y=r[b]
+            let v
+            switch (op) {
+                case 'ret': return a < 0 ? 0n : x
+                case 'jmp': pc=d; continue
+                case 'jnz': if (x) pc=d; continue
+                case 'jz': if (!x) pc=d; continue
+                case 'call':
+                    v=run(a,extra.map(i=>r[i]),depth+1)
+                    if (d >= 0) r[d]=v
+                    continue
+                case 'assert': case 'step':
+                    if (!x) throw new RangeError('ZMath '+op+' failed at line '+line)
+                    continue
+                case 'const': v=imm; break
+                case 'load':
+                    if (y < 0n || y >= vectors[x].length) throw new RangeError('ZMath vector index out of range at line '+line)
+                    v=vectors[x][y]; break
+                case 'len': v=BigInt(vectors[x].length); break
+                case 'move': v=x; break
+                case 'neg': v=-x; break
+                case 'inv': v=~x; break
+                case 'not': v=BigInt(!x); break
+                case 'bool': v=BigInt(!!x); break
+                case 'within': v=BigInt(r[extra[0]] > 0n ? x < y : x > y); break
+                case 'advance':
+                    v=x+y
+                    if(i64(v)!==v) throw new RangeError('ZMath range overflow at line '+line)
+                    break
+                case '+': v=x+y; break
+                case '-': v=x-y; break
+                case '*': v=x*y; break
+                case '/': case '//': case '%': case 'pymod': {
+                    if (!y) throw new RangeError('ZMath division by zero at line '+line)
+                    const q=x/y, rem=x%y
+                    const floor=rem!==0n && (x<0n)!==(y<0n) ? q-1n : q
+                    v=op==='/' ? q : op==='//' ? floor : op==='%' ? rem : x-floor*y
+                    break
+                }
+                case '<<': case '>>':
+                    if(y<0n || y>=64n) throw new RangeError('ZMath shift out of bounds at line '+line)
+                    v=op==='<<' ? x<<y : x>>y
+                    break
+                case '|': v=x|y; break
+                case '^': v=x^y; break
+                case '&': v=x&y; break
+                case '==': v=BigInt(x===y); break
+                case '!=': v=BigInt(x!==y); break
+                case '<': v=BigInt(x<y); break
+                case '<=': v=BigInt(x<=y); break
+                case '>': v=BigInt(x>y); break
+                case '>=': v=BigInt(x>=y); break
+                case 'min': v=x<y?x:y; break
+                case 'max': v=x>y?x:y; break
+                case 'popcount': v=bits(x); break
+                case 'ctz': v=bits((x&-x)-1n); break
+                case 'parity64':
+                    v=x
+                    for(let s=1n; s<64n; s*=2n) v^=v<<s
+                    break
+                case 'valid14': v=BigInt(table.has(x)); break
+                case 'pack5': case 'v14': {
+                    const first=op==='pack5'?-16n:0n
+                    if (x<first || x>=first+32n) throw new RangeError('ZMath payload out of bounds at line '+line)
+                    v=words[Number(x&31n)]
+                    break
+                }
+                case 'unv14': case 'signed5':
+                    if(!table.has(x)) throw new RangeError('Invalid V14 word at line '+line)
+                    v=table.get(x)
+                    if(op==='signed5' && v>=16n) v-=32n
+                    break
+                case 'recover14':
+                    v=x<0n || x>=16384n ? -1n : BigInt(words.findIndex(w=>bits(w^x)<=2n))
+                    break
+                default: throw new RangeError('Invalid ZMath operation')
+            }
+            r[d]=i64(v)
+        }
+    }
+    return run(entry,values,0)
+}
+
+// Use this only for small integer results. A wide value never silently rounds.
+function zmathNumber(name,...args) {
+    const v=Number(zmathCall(name,...args))
+    if (!Number.isSafeInteger(v)) throw new RangeError('Use zmathCall for a wide result')
+    return v
+}
+
+const api = Object.freeze({zmathCall, zmathNumber})
+if (typeof module === "object" && module !== null && module.exports) {
+    module.exports = api
+} else {
+    const key = "ZMath_planning"
+    if (key in globalThis) throw new Error(key + " is already defined")
+    Object.defineProperty(globalThis, key, {value:api})
+}
+})()
+
+'use strict';
+// Circuit jobs still run in the original offline WASM engine. The ZMath
+// host module checks the job parameters and the engine's integer records.
+const runPlan = (function (host) {
+  const decide = host.zmathNumber;
+  function run(request, execute) {
+    if (!Array.isArray(request) || !request.every(Number.isSafeInteger)) throw Error('Check the simulation settings.');
+    const family = decide('engine_id', request);
+    if (family < 0) throw Error('Check the event count, schedule, samples and seed.');
+    const layout = decide('settings', request);
+    const h = layout & 1, f = layout >> 1, pair = family !== 0;
+    const [n,m,,,shots,seed] = request;
+    const engine = ['quantumfied','paired','windows'][family];
+    const args = [n,m,h,f,shots,seed];
+    const jobs = [[...args,0], [n,shots,seed], [n,m-6,0,shots,seed]];
+    const result = execute(engine, jobs[family]);
+    const rows = result.trim().split(/\r?\n/).map(s => s.trim().split(/\s+/));
+    const mismatch = () => {throw Error('The engine returned inconsistent results. Check the settings and run again.');};
+    function one(...tags) {
+      const matches = rows.filter(r => tags.includes(r[0]));
+      if (matches.length !== 1) mismatch();
+      return matches[0];
+    }
+    const cell = one('CELL').slice(1).map(Number);
+    const verdict = one('PASS','ALIAS');
+    if (verdict.length !== (verdict[0] === 'PASS' ? 3 : 1)) mismatch();
+    const proof = verdict.slice(1).map(Number);
+    const words = pair ? one('WORDS').slice(1).map(Number) :
+      [...new Set(execute(engine,[...args,3]).trim().split(/\r?\n/).map(row => Number(row.trim().split(/\s+/)[2])))];
+    const bins = rows.filter(r => r[0] === 'BIN');
+    const pairs = bins.flatMap(row => [Number(row[1]),Number(row[3])]);
+    if (![...cell,...proof,...pairs,...words].every(Number.isSafeInteger)) mismatch();
+    const checked = decide('reconcile',request,cell,pairs,proof,words);
+    if (!checked) mismatch();
+    // Probabilities remain floating-point values in the host.
+    const p = [0,0,0,0], c = [0,0,0,0];
+    for (const bin of bins) {
+      const q = Number(bin[2]);
+      if (bin.length !== 5 || !Number.isFinite(q) || q < 0 || q > 1 + 1e-9) mismatch();
+      p[+bin[1]] = q; c[+bin[1]] = Number(bin[3]);
+    }
+    if (Math.abs(p.reduce((a,b) => a+b,0)-1) > 0.00001) mismatch();
+    const circuit = family === 2 ? execute(engine,[n,m-6,1,1,1]) :
+      pair ? execute('square',[n,2]) : execute(engine,[...args,1]);
+    return {engine,h,f,pair,result,circuit,words,p,c,checked,t:cell[4],g:cell[6],truth:cell[7],parity:cell[8]};
+  }
+  function coordinate(tick,axis,label) {
+    return decide('dial_coordinate',tick,axis,label)/100000;
+  }
+  return Object.freeze({run,coordinate});
+})(typeof module === 'object' && module.exports ? require('./planning.js') : globalThis.ZMath_planning);
+if (typeof module === 'object' && module.exports) module.exports = runPlan;
 
 'use strict';
 // Build a tiny, bounded ZMath harness. No text from the user enters its source.
@@ -1897,23 +2620,35 @@ function bar(p){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(1
 let files={};
 function save(f){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([files[f].text],{type:'text/plain'}));a.download=files[f].name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function marker(n,t){
- const a=t*Math.PI/36,x=Math.cos(a),y=-Math.sin(a),r=67.882/Math.max(Math.abs(x),Math.abs(y));
- for(let [id,scale,ax,ay] of [['pointer',96,'x2','y2'],['point',96,'cx','cy'],['numback',r*.60,'cx','cy'],['marker',r*.60,'x','y']]){
-  $(id).setAttribute(ax,129+scale*x);$(id).setAttribute(ay,120+scale*y);
+ const coordinate=(axis,label)=>runPlan.coordinate(t,axis,label);
+ const arrow=[coordinate(0,0),coordinate(1,0)], inset=[coordinate(0,1),coordinate(1,1)];
+ for(let [id,xy,ax,ay] of [['pointer',arrow,'x2','y2'],['point',arrow,'cx','cy'],['numback',inset,'cx','cy'],['marker',inset,'x','y']]){
+  $(id).setAttribute(ax,xy[0]);$(id).setAttribute(ay,xy[1]);
  }
  $('marker').style.fontSize=n>999?'14px':n>99?'18px':'21px';$('marker').textContent=n;
 }
+let rememberedLayout;
+function pendingRun(){
+ for(const id of ['meta','out','src','command','gate','pos','words','note']) $(id).textContent='';
+ for(const id of ['marker','pointer','point','numback']) $(id).style.visibility='hidden';
+ for(const id of ['q','zm','csv']){delete files[id];$('save'+id).disabled=true}
+ for(const b of $('picks').children)b.setAttribute('aria-pressed','false');
+ $('measuredBody').textContent='Waiting for a valid run.';
+ $('badge').textContent='Settings changed';
+ $('status').className='flag warn';
+ $('status').textContent='Check the settings, then run to refresh results and downloads.';
+ ctxSummary='Settings changed. No current simulation result.';
+}
 function simulate(){
- const m=+$('design').value,pair=m>=5;
- for(let x of ['mem','fold']){$(x).disabled=pair;if(pair)$(x).value='1'}
- const n=num('events'),h=+$('mem').value,f=+$('fold').value,shots=num('shots'),seed=num('seed');
- const args=[n,m,h,f,shots,seed],engine=m>=6?'windows':pair?'paired':'quantumfied';
- const result=execute(engine,m>=6?[n,m-6,0,shots,seed]:pair?[n,shots,seed]:[...args,0]);
- const rows=result.split('\n').map(s=>s.split(/\s+/)),[mode,nn,hy,full,t,st,g,truth,parity]=rows[0].slice(1).map(Number);
- const words=pair?rows.find(row=>row[0]==='WORDS').slice(1):[...new Set(execute(engine,[...args,3]).split('\n').map(s=>s.split(' ')[2]))];
- const circuit=m>=6?execute(engine,[n,m-6,1,1,1]):pair?execute('square',[n,2]):execute(engine,[...args,1]);
- const p=[0,0,0,0],c=[0,0,0,0];
- for(let [kind,i,q,v] of rows)if(kind==='BIN'){p[+i]=+q;c[+i]=+v}
+ try{refreshRun()}catch(error){pendingRun();throw error}
+}
+function refreshRun(){
+ const m=+$('design').value,n=num('events'),shots=num('shots'),seed=num('seed');
+ if(!rememberedLayout||!$('mem').disabled)rememberedLayout=[+$('mem').value,+$('fold').value];
+ const run=runPlan.run([n,m,...rememberedLayout,shots,seed],execute);
+ const {engine,h,f,pair,result,circuit,words,p,c,checked,t,g,truth,parity}=run;
+ for(const [id,value] of [['mem',h],['fold',f]]){$(id).disabled=pair;$(id).value=String(value)}
+ for(const id of ['marker','pointer','point','numback']) $(id).style.visibility='';
  $('badge').textContent=(2-h)+' qubit'+(h?'':'s')+'   /   '+['A','B','C','D','E','E','T','E4','E8'][m]+' schedule';
  $('command').textContent=['25° then 20°','70° then 65°','25° and 30°','25° each event','90° then 45°','135° per pair','45° per pair','−90° every four','180° every eight'][m];
  $('gate').textContent=g+' gates · '+(pair?g-2+' phase commands':f?'stream':'combined');
@@ -1921,14 +2656,16 @@ function simulate(){
  $('words').textContent=words.map(binary).join('  ');
  $('note').textContent=m>=6?['One bit stores parity. Each pair issues a T gate. An odd final event adds −90°. This variant agrees on the four allowed counts only.','Two control bits store a remainder modulo four. Each block issues −90°. The final command accounts for the remainder.','Three control bits store the remainder modulo eight. Each block issues a Z. The final command accounts for the remainder.'][m-6]+' Here the V14 payload is the magnitude in 45° units.':pair?'Every two events issue one 135° command. If one event is left at readout, issue 90°. The circuit stores parity only.':m===2?'Ten controller states supply the phase sequence. Their state also determines parity.':'In stream mode each accepted event issues a command. The combined view uses the final angle.';
  marker(n,t);
- physicalResult(m,n,h,f,p[truth]);
+ if(checked===1)physicalResult(m,n,h,f,p[truth]);
+ else $('measuredBody').textContent='This count is outside the four-count experiment. No hardware comparison applies.';
  ctxSummary=execute('brief',[n,m,h,f,shots,g])+'\n'+$('measuredBody').innerText.slice(0,500);
  $('out').innerHTML=table(['Count','Ideal','','Samples','Fraction'],counts.map((label,i)=>[label,pct(p[i]),bar(p[i]),fmt(c[i]),pct(c[i]/shots)]));
  $('meta').textContent=fmt(shots)+' samples · seed '+seed;
- $('status').className=truth<0?'flag warn':'flag';
- $('status').textContent=truth<0?'Outside the four-count promise. A plausible reading can be wrong. For example, E maps 16 to the same outcome as zero.':'Correct label '+n+' in '+fmt(c[truth])+' of '+fmt(shots)+' simulated samples ('+pct(c[truth]/shots)+').';
+ $('status').className=checked===2?'flag warn':'flag';
+ $('status').textContent=checked===2?'Outside the four-count promise. A plausible reading can be wrong. For example, E maps 16 to the same outcome as zero.':'Correct label '+n+' in '+fmt(c[truth])+' of '+fmt(shots)+' simulated samples ('+pct(c[truth]/shots)+').';
  $('src').textContent=result+'\n\n'+circuit;
  files={...files,q:{name:'QF1-'+n+'.zq',text:circuit+'\n'},zm:{name:engine+'.zm',text:SOURCE[engine]},csv:{name:'QF1-'+n+'.csv',text:'events,mode,controller_parity,stream,shots,seed,label,probability,hits\n'+counts.map((x,i)=>[n,m,h,f,shots,seed,x,p[i],c[i]].join(',')).join('\n')+'\n'}};
+ for(const id of ['q','zm','csv'])$('save'+id).disabled=false;
  for(let b of $('picks').children)b.setAttribute('aria-pressed',+b.textContent===n);
 }
 function search(){
@@ -1957,11 +2694,12 @@ function init(){
    ticker=setInterval(guard(()=>{$('events').value=num('events')+1;simulate();if(num('events')>=16)halt()}),480)
  });
  $('notice').textContent=NOTICES;
- $('runtime').textContent='ZMath Code 0.1.9 preview  /  Offline CPU';$('runtime').className='ready';
+ $('runtime').textContent='ZMath Code 0.1.9 simulator · ZMath run checks · Offline CPU';$('runtime').className='ready';
  const openWeights = initWeights();
  for(let b of document.querySelectorAll('nav button'))b.onclick=guard(()=>{for(let tab of document.querySelectorAll('nav button')){const visible=tab===b;tab.setAttribute('aria-current',visible);$(tab.dataset.page).hidden=!visible}({guide:()=>{},lab:simulate,weights:openWeights,chip:chipModel,find:search,drift:drift,data:evidence,code:editState,research:()=>{},help:checkConnection})[b.dataset.page]()});
  for(let b of $('picks').children)b.onclick=guard(()=>{$('events').value=b.textContent;simulate()});
  for(let x of ['design','mem','fold','events','shots','seed'])$(x).onchange=guard(simulate);
+ for(const x of ['events','shots','seed'])$(x).oninput=()=>{halt();pendingRun()};
  $('run').onclick=guard(simulate);$('search').onclick=guard(search);
  for(let x of ['offset','read'])$(x).oninput=guard(drift);
  $('reset').onclick=guard(()=>{$('offset').value=0;$('read').value=0;drift()});

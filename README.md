@@ -6,9 +6,13 @@ An offline quantum simulation lab by Shafaet Brady Hussain, built with [ZMath Co
 
 [Quantumfied Chat v2 · Kaggle preview](chat/) includes a 3.43 MB GGUF model, native ZMath V14 weights and a strict offline lesson lookup.
 
-## Quantumfied 1.1.0-preview.2 · Signed V14 weights
+## Quantumfied 1.1.0-preview.3 · Checked runs and phase dial
 
-Preview 2 can read a packed ZChip weight row. Choose **ZChip Mind** and **Use packed bytes** to see the 13-byte example. Select **Cancellation** to see the effect of each signed conversion. Change the first input to 2 and calculate again to separate the two totals.
+The phase dial uses ZMath Code to place the arrow and inset count label for all 72 angles. A run must pass consistency checks before its results are shown. Editing the controls immediately clears stale results and disables their downloads.
+
+### Signed V14 weights
+
+Quantumfied can read a packed ZChip weight row. Choose **ZChip Mind** and **Use packed bytes** to see the 13-byte example. Select **Cancellation** to see the effect of each signed conversion. Change the first input to 2 and calculate again to separate the two totals.
 
 Open **V14 weights** or enter `/v14 dot 3 -4 | -5 2` in **Auto check**. The TalkToAi example returns −23. Choose **ZChip Mind** to inspect seven packed weights and a scaled result of −31.5. **Guide row** uses eight real weights from the bundled offline guide with sample inputs.
 
@@ -19,6 +23,20 @@ Use **Run V14 self-check** for all 16,384 input patterns and 1,024 signed produc
 1. Open **Auto check** and choose **Run V14 batch**. The ideal simulation should report 4,096 correct cases with 1,024 per label.
 2. Choose **Try a count** and enter 120. Compare it with an ambiguous input such as 16.
 3. Choose **Replay hardware** to compare simulated circuits with archived measurements. The archive covers 58 jobs and 2,431,616 shots. Replaying a record does not start a hardware job.
+
+## Check a simulation before exporting
+
+In **Try a count**, switch from a conventional schedule to a paired or window schedule and back. Your earlier parity and stream settings return. Editing an input clears the old result and disables its downloads until a valid run finishes. Counts outside the four-count experiment show an ambiguity warning without a hardware comparison.
+
+[The run planner](engine/planning.zm) selects the simulation family and checks the returned count, parity, sample totals, labels, verdict and primary V14 words. The same program computes SVG coordinates with integer arithmetic. The browser draws them and handles floating-point probabilities. The original offline WebAssembly runtime still executes the circuits. The planner uses [a bundled browser script](ui/planning.js) generated with the ZMath Code 0.1.13 emitter. No compiler is needed to use the app.
+
+With Node 22 or newer, compare a fresh 0.1.12 ES module with the browser decisions, check the script with the 0.1.13 compiler and run the offline circuit tests. Substitute the corresponding compiler paths.
+
+    node tests/check-planning.cjs zmath-0.1.12 mjs
+    node tests/check-planning.cjs zmath-0.1.13 js
+    node tests/planning.cjs
+
+After changing the planner, use `zmath-0.1.13 emit-host engine/planning.zm -o planning.js` in the repository root with no existing file at that path. Keep the basename `planning.js` so the browser receives the expected global. Review the output, replace `ui/planning.js` with it, rebuild the HTML and repeat the checks.
 
 ## Build from source
 

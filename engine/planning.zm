@@ -1,0 +1,139 @@
+# A run is [events, schedule, requested controller, requested stream, samples, seed].
+# Conventional schedules 0..4, paired 5, compressed windows 6..8.
+# Browser and CommonJS hosts use this program even before entering WASM.
+fn engine_id(request: vec) -> i64:
+    if len(request) != 6:
+        return -1
+    if request[0] < 0 or request[0] > 4095 or request[1] < 0 or request[1] > 8:
+        return -1
+    for i in range(2):
+        if request[i+2] < 0 or request[i+2] > 1:
+            return -1
+    if request[4] < 1 or request[4] > 1000000 or request[5] < 1 or request[5] > 2147483646:
+        return -1
+    if request[1] < 5:
+        return 0
+    if request[1] == 5:
+        return 1
+    return 2
+
+# Bit 0 is controller parity, bit 1 is stream. Window schedules force both
+# for this run only. A user's last manual choice stays available on return.
+fn settings(request: vec) -> i64:
+    let engine = engine_id(request)
+    if engine < 0:
+        return -1
+    if engine > 0:
+        return 3
+    return request[2] + 2 * request[3]
+
+fn count_slot(events: i64) -> i64:
+    if events == 0:
+        return 0
+    if events == 21:
+        return 1
+    if events == 120:
+        return 2
+    if events == 141:
+        return 3
+    return -1
+
+# The CELL record describes a specific run, including the expected answer.
+# Pairs is [label, hits, ...] in the engine's original order. A negative
+# count would distort the total. A missing or repeated label is invalid.
+# Proof is empty for ALIAS, or [correct, total] for PASS.
+# Return 1 for a known count, 2 outside the promise, 0 on any mismatch.
+fn reconcile(request: vec, cell: vec, pairs: vec, proof: vec, words: vec) -> i64:
+    let layout = settings(request)
+    if layout < 0 or len(cell) != 9:
+        return 0
+    let events = request[0]
+    let shots = request[4]
+    let controller = layout & 1
+    let parity = events & 1
+    let truth = count_slot(events)
+    if cell[0] != request[1] or cell[1] != events:
+        return 0
+    if cell[2] != controller or cell[3] != (layout >> 1):
+        return 0
+    if cell[4] < 0 or cell[4] >= 72 or cell[6] < 0:
+        return 0
+    if cell[7] != truth or cell[8] != parity:
+        return 0
+    if len(words) < 1 or len(words) > 256:
+        return 0
+    for j in range(len(words)):
+        if valid14(words[j]) == 0:
+            return 0
+    let rows = 4 - 2 * controller
+    if len(pairs) != rows * 2:
+        return 0
+    let seen = 0
+    let total = 0
+    let correct = -1
+    for i in range(rows):
+        let label = pairs[2*i]
+        let hits = pairs[2*i+1]
+        if label < 0 or label > 3 or hits < 0 or hits > shots:
+            return 0
+        if controller == 1 and (label & 1) != parity:
+            return 0
+        let bit = 1 << label
+        if (seen & bit) != 0:
+            return 0
+        seen = seen | bit
+        total = total + hits
+        if label == truth:
+            correct = hits
+    if total != shots:
+        return 0
+    if truth < 0:
+        if len(proof) == 0:
+            return 2
+        return 0
+    if len(proof) != 2:
+        return 0
+    if proof[0] == correct and proof[1] == shots:
+        return 1
+    return 0
+
+# Direction for the 72 ticks of the phase dial. Fold to a quarter turn
+# before the sine series, so the largest product is below 4 * 10^18.
+# Units are billionths. Each tick is five degrees.
+fn dial_sine(tick: i64) -> i64:
+    assert(tick >= 0 and tick < 72)
+    let step = tick % 36
+    if step > 18:
+        step = 36 - step
+    let angle = (step * 3141592654 + 18) / 36
+    let term = angle
+    let result = angle
+    for j in range(8):
+        let n = 2 * j + 2
+        term = (term * angle) / 1000000000
+        term = (term * angle) / 1000000000
+        term = term / (n * (n + 1))
+        if j % 2 == 0:
+            result = result - term
+        else:
+            result = result + term
+    if tick >= 36:
+        return -result
+    return result
+
+# Coordinates in 1/100000 SVG units. The arrow traces a circle of radius
+# 96. The label follows an inset square, keeping it clear of the arrow.
+fn dial_coordinate(tick: i64, vertical: i64, label: i64) -> i64:
+    assert(vertical == 0 or vertical == 1)
+    assert(label == 0 or label == 1)
+    let x = dial_sine((tick + 18) % 72)
+    let y = -dial_sine(tick)
+    let direction = x
+    let origin = 12900000
+    if vertical == 1:
+        direction = y
+        origin = 12000000
+    if label == 0:
+        return origin + (9600000 * direction) / 1000000000
+    let nearest = max(max(x, -x), max(y, -y))
+    return origin + (4072920 * direction) / nearest
