@@ -64,9 +64,16 @@ async function test(){
     assert.throws(()=>run(bad,()=>{calls++}),/Check/);
     assert.equal(calls,0);rejected++;
   }
+  for (const invalid of [valid.slice(0,5), [...valid,0], new Array(6)]) {
+    let calls=0;
+    assert.throws(()=>run(invalid,()=>{calls++}),/Check/);
+    assert.equal(calls,0); rejected++;
+  }
   const result=run(valid,execute).result;
   const bin=result.split('\n').find(s=>s.startsWith('BIN '));
   for(const invalid of [
+    result.replace(/BIN (\d+) /,'BIN 0x$1 '),
+    result.replace(/(BIN \d+ \S+ )(\d+)/,'$1$2e0'),
     result.replace('CELL 7 141 ','CELL 7 120 '), result.replace('CELL 7 ','CELL 6 '),
     result.replace(bin,bin+'\n'+bin), result.replace(bin,''), result.replace(/BIN \d+ /,'BIN 4 '),
     result.replace(/BIN 1 /,'BIN 3 '),result.replace(/BIN \d+ \S+ /,'BIN 1 NaN '),
